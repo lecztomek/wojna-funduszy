@@ -224,7 +224,7 @@ class Partia:
                     else:
                         t = max(combinations(R, 3), key=lambda t: g.ocena(p, g.st[p] | sum(1 << c for c in t), r, e))
                         t = max(combinations(t, 2), key=lambda t: g.ocena(p, sum(1 << c for c in t), r, e))
-                    for c in t: g.wystaw([(p, None, c)])
+                    g.wystaw([(p, None, c) for c in t])  # obie naraz
             else:
                 for p in kol:
                     if T.mob & poczatek[p] & g.st[p] and (w := g.wybierz_wymiane(p, r, e, 0)):
