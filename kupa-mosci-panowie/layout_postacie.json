@@ -5,10 +5,43 @@
   ],
   "background": "ramki/zaslepka.png",
   "assets": {
-    "ramy": {
-      "1": "ramki/rama_1.png",
-      "2": "ramki/rama_2.png",
-      "3": "ramki/rama_3.png"
+    "karty": {
+      "1": "karty/1.png",
+      "2": "karty/2.png",
+      "3": "karty/3.png",
+      "4": "karty/4.png",
+      "5": "karty/5.png",
+      "6": "karty/6.png",
+      "7": "karty/7.png",
+      "8": "karty/8.png",
+      "9": "karty/9.png",
+      "10": "karty/10.png",
+      "11": "karty/11.png",
+      "12": "karty/12.png",
+      "13": "karty/13.png",
+      "14": "karty/14.png",
+      "15": "karty/15.png",
+      "16": "karty/16.png",
+      "17": "karty/17.png",
+      "18": "karty/18.png",
+      "19": "karty/19.png",
+      "20": "karty/20.png",
+      "21": "karty/21.png",
+      "22": "karty/22.png",
+      "23": "karty/23.png",
+      "24": "karty/24.png",
+      "25": "karty/25.png",
+      "26": "karty/26.png",
+      "27": "karty/27.png",
+      "28": "karty/28.png",
+      "29": "karty/29.png",
+      "30": "karty/30.png",
+      "31": "karty/31.png",
+      "32": "karty/32.png",
+      "33": "karty/33.png",
+      "34": "karty/34.png",
+      "35": "karty/35.png",
+      "36": "karty/36.png"
     }
   },
   "place": {
@@ -26,8 +59,8 @@
     },
     "value_icons": [
       {
-        "key": "Rama",
-        "assets_group": "ramy",
+        "key": "Nr",
+        "assets_group": "karty",
         "at": {
           "x": 0,
           "y": 0
@@ -71,36 +104,6 @@
       "color": "#FBEFCF",
       "stroke": 6,
       "stroke_color": "#1C110A"
-    },
-    {
-      "key": "Zdolnosc",
-      "xy": [
-        279,
-        1100
-      ],
-      "max_width": 544,
-      "max_height": 68,
-      "align": "center",
-      "valign": "middle",
-      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
-      "size": 56,
-      "color": "#FFF6E0"
-    },
-    {
-      "key": "Efekt",
-      "xy": [
-        186,
-        1182
-      ],
-      "max_width": 730,
-      "max_height": 250,
-      "max_lines": 4,
-      "align": "center",
-      "valign": "middle",
-      "font": "fonty/Alegreya-SemiBold.ttf",
-      "size": 55,
-      "line_height": 61,
-      "color": "#2B1A0E"
     },
     {
       "key": "Nazwa",

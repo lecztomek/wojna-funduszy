@@ -50,21 +50,22 @@ const ZNAKI = {
 };
 const znakCechy = (x, y, k, skala = 1, pusty = false) => `${defsZnaku(k)}<g transform="translate(${x} ${y}) scale(${skala})">${ZNAKI[k.znak](k, pusty)}</g>`;
 // karta postaci ma z lewej pasek cechy (widoczny w wachlarzu), więc okno i pole efektu są węższe
-const rama = k => { const L = k.znak ? 162 : 84, S = 940 - L, M = L + S / 2; return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${papier}
+// wys = wysokość okna obrazka, tresc = kafelki efektów (efekty.js); bez nich stara wstęga i pole tekstu (wydarzenia)
+const rama = (k, wys = 826, tresc = '') => { const L = k.znak ? 162 : 84, S = 940 - L, M = L + S / 2; return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${papier}
   <radialGradient id="g" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#FBF3DF"/><stop offset="1" stop-color="#EBD8AF"/></radialGradient>
   <linearGradient id="pas" x2="0" y2="1"><stop stop-color="${k.pas ? k.pas[0] : k.c}"/><stop offset="1" stop-color="${k.pas ? k.pas[1] : k.d}"/></linearGradient>
-  <mask id="m"><rect width="100%" height="100%" fill="#fff"/><path d="${okno(L, 262, S, 826, 46)}" fill="#000"/></mask></defs>
+  <mask id="m"><rect width="100%" height="100%" fill="#fff"/><path d="${okno(L, 262, S, wys, 46)}" fill="#000"/></mask></defs>
   <g mask="url(#m)">
     ${CB ? '<rect width="100%" height="100%" fill="#FFFFFF"/>' : '<rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" filter="url(#p)" opacity=".55"/>'}
     ${k.znak ? `<path d="M138 30 H64 Q30 30 30 64 V1472 Q30 1506 64 1506 H138Z" fill="url(#pas)"/><path d="M138 30 V1506" stroke="${CB ? '#000000' : GOLD}" stroke-width="5"/>` : ''}
     <rect x="30" y="30" width="964" height="1476" rx="34" fill="none" stroke="${k.c}" stroke-width="12"/>
     <rect x="46" y="46" width="932" height="1444" rx="24" fill="none" stroke="${GOLD}" stroke-width="4"/>
   </g>
-  <path d="${okno(L - 6, 256, S + 12, 838, 46)}" fill="none" stroke="${k.c}" stroke-width="12"/>
-  <path d="${okno(L + 4, 266, S - 8, 818, 42)}" fill="none" stroke="${GOLD}" stroke-width="4"/>
-  <path d="${okno(L, 1140, S, 314, 30)}" fill="#FFFBF0" fill-opacity=".8" stroke="${k.c}" stroke-width="5"/>
+  <path d="${okno(L - 6, 256, S + 12, wys + 12, 46)}" fill="none" stroke="${k.c}" stroke-width="12"/>
+  <path d="${okno(L + 4, 266, S - 8, wys - 8, 42)}" fill="none" stroke="${GOLD}" stroke-width="4"/>
+  ${tresc || `<path d="${okno(L, 1140, S, 314, 30)}" fill="#FFFBF0" fill-opacity=".8" stroke="${k.c}" stroke-width="5"/>
   <path d="${okno(L + 12, 1152, S - 24, 290, 26)}" fill="none" stroke="${GOLD}" stroke-width="2"/>
-  <g transform="translate(${M - 512} 0)"><path d="M202 1092 H822 L796 1134 L822 1176 H202 L228 1134Z" fill="${k.d}"/><path d="M214 1098 H810 L787 1134 L810 1170 H214 L237 1134Z" fill="${k.c}" stroke="${GOLD}" stroke-width="3"/></g>
+  <g transform="translate(${M - 512} 0)"><path d="M202 1092 H822 L796 1134 L822 1176 H202 L228 1134Z" fill="${k.d}"/><path d="M214 1098 H810 L787 1134 L810 1170 H214 L237 1134Z" fill="${k.c}" stroke="${GOLD}" stroke-width="3"/></g>`}
   ${k.znak ? znakCechy(152, 172, k) : ''}</svg>`; };
 // zaślepka: widoczna, dopóki nie ma pliku z obrazkiem
 const zaslepka = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="a" y2="1" x2="0"><stop stop-color="#E9DDC3"/><stop offset="1" stop-color="#CDB98F"/></linearGradient></defs>
@@ -109,10 +110,10 @@ const rewers = (k, srodek, kolo) => {
       <circle r="212" fill="${k.d}"/><circle r="204" fill="${GOLD}"/><circle r="190" fill="${kolo}"/><circle r="174" fill="none" stroke="#F0DDAE" stroke-opacity=".5" stroke-width="3"/>
       ${srodek}</g></svg>`;
 };
-(async () => {
+module.exports = { CB, KAT, GOLD, W, H, rama, szaro, znakCechy };
+if (require.main === module) (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   const zapisz = async (svg, plik) => { await p.setContent(`<body style="margin:0;background:transparent">${szaro(svg)}`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, plik), omitBackground: true }); };
-  for (const [n, k] of Object.entries(KAT)) await zapisz(rama(k), `rama_${n}.png`);
   await zapisz(zaslepka, 'zaslepka.png'); await zapisz(zaslepkaW, 'zaslepka_wydarzenie.png');
   await zapisz(rama(ZIEL), 'rama_wydarzenie.png');
   await p.setViewportSize({ width: 240, height: 252 });

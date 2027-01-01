@@ -14,6 +14,7 @@ for t in ('postacie', 'wydarzenia'):
         m = max(.08, ImageStat.Stat(im).median[0] / 255); g = 1.0
         while m ** g < .5 and g > .6: g -= .02  # ciemne zdjęcia jaśniej, bo drukarka je przyciemni
         im.point([round(255 * (i / 255) ** g) for i in range(256)]).filter(ImageFilter.UnsharpMask(6, 60, 3)).save(CB / t / f.name, quality=93)
+    if t == 'postacie': sp.run(['node', 'grafika/efekty.js', 'cb'], check=True)
     shutil.rmtree(f'out/{t}_cb', ignore_errors=True)
     R = list(csv.DictReader(open(f'{t}.csv', encoding='utf-8-sig'), delimiter=';')); L = json.load(open(f'layout_{t}.json'))
     for x in L['texts']: x['color'] = '#FFFFFF' if x.get('key') in ('Pkt', 'Zdolnosc') or 'value' in x else '#000000'

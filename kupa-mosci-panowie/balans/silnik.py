@@ -101,6 +101,7 @@ class Partia:
         g.wyd = list(range(len(WYD))); rng.shuffle(g.wyd)
         g.odrz = []; g.rece = [[g.talia.pop() for _ in range(8 if n == 2 else 7)] for _ in range(n)]
         g.start = [list(r) for r in g.rece]; g.st = [0] * n; g.uzyte = 0; g.pz = [0] * n; g.wiedza = [None] * n
+        if o.get('rund'): g.rund = o['rund']; g.wagi = (1,) * (g.rund - 1) + (3,)
         g.S = dict(bonusy=0, druzyny=0, zbonusem=0, pkt=0, pktbonus=0, blok=0, sab=0, elim=0, zakaz=0, wiez=0, chron=0, przetas=0,
                    remisy=0, marg=0, rundy=0, wym=0, zmiana=0, interrund=0, duetow=0, wolne=0, wiezgracz=0, zablok=0, bezruchu=0, pogon=0)
         g.nastole = [0] * T.n; g.zagrane = [0] * T.n; g.wartosc = [0.] * T.n; g.hist = []; g.pktrund = []; g.akt = [0] * T.n

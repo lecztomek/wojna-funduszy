@@ -1,0 +1,601 @@
+[
+{
+"nr": 1,
+"n": "Andrzej Kmicic",
+"k": "Szabla",
+"foto": "postacie/andrzej_kmicic.jpg",
+"m": {
+"pada": [
+"Bogusław Radziwiłł",
+"Janusz Radziwiłł",
+"Kuklinowski",
+"Karol Gustaw"
+]
+}
+},
+{
+"nr": 2,
+"n": "Michał Wołodyjowski",
+"k": "Szabla",
+"foto": "postacie/michal_wolodyjowski.jpg",
+"m": {
+"soj": [
+[
+[
+"Basia Wołodyjowska",
+"Ketling",
+"Jan Onufry Zagłoba"
+],
+1,
+1
+]
+]
+}
+},
+{
+"nr": 3,
+"n": "Roch Kowalski",
+"k": "Szabla",
+"foto": "postacie/roch_kowalski.jpg",
+"m": {
+"soj": [
+[
+[
+"Jan Onufry Zagłoba",
+"Michał Wołodyjowski",
+"Andrzej Kmicic",
+"Oleńka Billewiczówna"
+],
+3,
+1
+]
+]
+}
+},
+{
+"nr": 4,
+"n": "Ketling",
+"k": "Szabla",
+"foto": "postacie/ketling.jpg",
+"m": {
+"soj": [
+[
+[
+"Michał Wołodyjowski",
+"Krzysia Drohojowska",
+"Basia Wołodyjowska"
+],
+2,
+1
+]
+]
+}
+},
+{
+"nr": 5,
+"n": "Jan Skrzetuski",
+"k": "Szabla",
+"foto": "postacie/jan_skrzetuski.jpg",
+"m": {
+"blok": [
+"Jurko Bohun"
+]
+}
+},
+{
+"nr": 6,
+"n": "Adam Nowowiejski",
+"k": "Szabla",
+"foto": "postacie/adam_nowowiejski.jpg",
+"m": {
+"elim": [
+"Azja Tuhajbejowicz",
+"Tuhaj-bej",
+"Tatarski zwiad"
+],
+"soj": [
+[
+[
+"Basia Wołodyjowska"
+],
+1,
+0
+]
+]
+}
+},
+{
+"nr": 7,
+"n": "Longinus Podbipięta",
+"k": "Szabla",
+"foto": "postacie/longinus_podbipieta.jpg",
+"m": {
+"soj": [
+[
+[
+"Jan Skrzetuski",
+"Michał Wołodyjowski",
+"Jan Onufry Zagłoba",
+"Helena Kurcewiczówna"
+],
+3,
+1
+]
+]
+}
+},
+{
+"nr": 8,
+"n": "Jurko Bohun",
+"k": "Szabla",
+"foto": "postacie/jurko_bohun.jpg",
+"m": {
+"wieztop": "Szabla",
+"soj": [
+[
+[
+"Helena Kurcewiczówna"
+],
+1,
+0
+]
+]
+}
+},
+{
+"nr": 9,
+"n": "Stefan Czarniecki",
+"k": "Szabla",
+"foto": "postacie/stefan_czarniecki.jpg",
+"m": {
+"mob": 1,
+"soj": [
+[
+[
+"Paweł Sapieha",
+"Jan Kazimierz"
+],
+2,
+0
+]
+]
+}
+},
+{
+"nr": 10,
+"n": "Tuhaj-bej",
+"k": "Szabla",
+"foto": "postacie/tuhaj_bej.jpg",
+"m": {
+"soj": [
+[
+[
+"Azja Tuhajbejowicz",
+"Bohdan Chmielnicki",
+"Tatarski zwiad"
+],
+2,
+1
+]
+]
+}
+},
+{
+"nr": 11,
+"n": "Husaria",
+"k": "Szabla",
+"foto": "postacie/husaria.jpg",
+"m": {
+"top": "Fortel",
+"soj": [
+[
+[
+"Stefan Czarniecki",
+"Jan Sobieski"
+],
+1,
+0
+]
+]
+}
+},
+{
+"nr": 12,
+"n": "Kozacy zaporoscy",
+"k": "Szabla",
+"foto": "postacie/kozacy_zaporoscy.jpg",
+"m": {
+"soj": [
+[
+[
+"Bohdan Chmielnicki",
+"Jurko Bohun"
+],
+1,
+1
+]
+]
+}
+},
+{
+"nr": 13,
+"n": "Jan Onufry Zagłoba",
+"k": "Fortel",
+"foto": "postacie/jan_onufry_zagloba.jpg",
+"m": {
+"zmiana": 1,
+"soj": [
+[
+[
+"Jan Skrzetuski",
+"Michał Wołodyjowski",
+"Roch Kowalski"
+],
+1,
+1
+]
+]
+}
+},
+{
+"nr": 14,
+"n": "Bogusław Radziwiłł",
+"k": "Fortel",
+"foto": "postacie/boguslaw_radziwill.jpg",
+"m": {
+"pada": [
+"Andrzej Kmicic"
+]
+}
+},
+{
+"nr": 15,
+"n": "Azja Tuhajbejowicz",
+"k": "Fortel",
+"foto": "postacie/azja_tuhajbejowicz.jpg",
+"m": {
+"elim": [
+"Michał Wołodyjowski",
+"Basia Wołodyjowska"
+]
+}
+},
+{
+"nr": 16,
+"n": "Basia Wołodyjowska",
+"k": "Fortel",
+"foto": "postacie/basia_wolodyjowska.jpg",
+"m": {
+"ochr": [
+"Michał Wołodyjowski",
+"Ketling",
+"Adam Nowowiejski"
+]
+}
+},
+{
+"nr": 17,
+"n": "Rzędzian",
+"k": "Fortel",
+"foto": "postacie/rzedzian.jpg",
+"m": {
+"odz": 1,
+"soj": [
+[
+[
+"Jan Skrzetuski",
+"Helena Kurcewiczówna"
+],
+2,
+0
+]
+]
+}
+},
+{
+"nr": 18,
+"n": "Kuklinowski",
+"k": "Fortel",
+"foto": "postacie/kuklinowski.jpg",
+"m": {
+"sab": "Szabla"
+}
+},
+{
+"nr": 19,
+"n": "Stary Kiemlicz",
+"k": "Fortel",
+"foto": "postacie/stary_kiemlicz.jpg",
+"m": {
+"soj": [
+[
+[
+"Andrzej Kmicic",
+"Oleńka Billewiczówna"
+],
+1,
+0
+]
+]
+}
+},
+{
+"nr": 20,
+"n": "Anusia Borzobohata",
+"k": "Fortel",
+"foto": "postacie/anusia_borzobohata.jpg",
+"m": {
+"top": "Szabla",
+"soj": [
+[
+[
+"Jeremi Wiśniowiecki",
+"Stefan Czarniecki"
+],
+2,
+0
+]
+]
+}
+},
+{
+"nr": 21,
+"n": "Generał Müller",
+"k": "Fortel",
+"foto": "postacie/general_muller.jpg",
+"m": {
+"top": "Autorytet"
+}
+},
+{
+"nr": 22,
+"n": "Bohdan Chmielnicki",
+"k": "Fortel",
+"foto": "postacie/bohdan_chmielnicki.jpg",
+"m": {
+"soj": [
+[
+[
+"Jurko Bohun",
+"Tuhaj-bej",
+"Kozacy zaporoscy"
+],
+2,
+1
+]
+]
+}
+},
+{
+"nr": 23,
+"n": "Tatarski zwiad",
+"k": "Fortel",
+"foto": "postacie/tatarski_zwiad.jpg",
+"m": {
+"zwiad": 1
+}
+},
+{
+"nr": 24,
+"n": "Szwedzki zwiad",
+"k": "Fortel",
+"foto": "postacie/szwedzki_zwiad.jpg",
+"m": {
+"konf": [
+[
+[
+"Andrzej Kmicic",
+"Stefan Czarniecki",
+"Michał Wołodyjowski",
+"Ksiądz Kordecki"
+],
+4
+]
+]
+}
+},
+{
+"nr": 25,
+"n": "Oleńka Billewiczówna",
+"k": "Autorytet",
+"foto": "postacie/olenka_billewiczowna.jpg",
+"m": {
+"ochr": [
+"Andrzej Kmicic"
+],
+"soj": [
+[
+[
+"Andrzej Kmicic"
+],
+2,
+0
+]
+]
+}
+},
+{
+"nr": 26,
+"n": "Ksiądz Kordecki",
+"k": "Autorytet",
+"foto": "postacie/ksiadz_kordecki.jpg",
+"m": {
+"wyd": [
+[
+"Obrona Jasnej Góry",
+"Obrona Kamieńca",
+"Obrona Zbaraża"
+],
+3
+],
+"ochr": "Autorytet"
+}
+},
+{
+"nr": 27,
+"n": "Janusz Radziwiłł",
+"k": "Autorytet",
+"foto": "postacie/janusz_radziwill.jpg",
+"m": {
+"elim": [
+"Paweł Sapieha",
+"Andrzej Kmicic",
+"Michał Wołodyjowski"
+]
+}
+},
+{
+"nr": 28,
+"n": "Karol Gustaw",
+"k": "Autorytet",
+"foto": "postacie/karol_gustaw.jpg",
+"m": {
+"pada": [
+"Stefan Czarniecki"
+]
+}
+},
+{
+"nr": 29,
+"n": "Jan Kazimierz",
+"k": "Autorytet",
+"foto": "postacie/jan_kazimierz.jpg",
+"m": {
+"zakaz": [
+"Janusz Radziwiłł"
+]
+}
+},
+{
+"nr": 30,
+"n": "Jan Sobieski",
+"k": "Autorytet",
+"foto": "postacie/jan_sobieski.jpg",
+"m": {
+"soj": [
+[
+[
+"Michał Wołodyjowski",
+"Husaria"
+],
+1,
+0
+]
+]
+}
+},
+{
+"nr": 31,
+"n": "Paweł Sapieha",
+"k": "Autorytet",
+"foto": "postacie/pawel_sapieha.jpg",
+"m": {
+"soj": [
+[
+[
+"Stefan Czarniecki",
+"Jan Kazimierz"
+],
+2,
+1
+]
+]
+}
+},
+{
+"nr": 32,
+"n": "Krzysia Drohojowska",
+"k": "Autorytet",
+"foto": "postacie/krzysia_drohojowska.jpg",
+"m": {
+"soj": [
+[
+[
+"Ketling",
+"Basia Wołodyjowska",
+"Michał Wołodyjowski"
+],
+2,
+1
+]
+]
+}
+},
+{
+"nr": 33,
+"n": "Helena Kurcewiczówna",
+"k": "Autorytet",
+"foto": "postacie/helena_kurcewiczowna.jpg",
+"m": {
+"soj": [
+[
+[
+"Jan Skrzetuski",
+"Jan Onufry Zagłoba",
+"Rzędzian"
+],
+3,
+1
+]
+]
+}
+},
+{
+"nr": 34,
+"n": "Jeremi Wiśniowiecki",
+"k": "Autorytet",
+"foto": "postacie/jeremi_wisniowiecki.jpg",
+"m": {
+"konf": [
+[
+[
+"Bohdan Chmielnicki",
+"Jurko Bohun",
+"Kozacy zaporoscy",
+"Tuhaj-bej",
+"Tatarski zwiad"
+],
+4
+]
+]
+}
+},
+{
+"nr": 35,
+"n": "Dwór królewski",
+"k": "Autorytet",
+"foto": "postacie/dwor_krolewski.jpg",
+"m": {
+"odz": 1,
+"soj": [
+[
+[
+"Jan Sobieski",
+"Paweł Sapieha"
+],
+2,
+0
+]
+]
+}
+},
+{
+"nr": 36,
+"n": "Konfederaci",
+"k": "Autorytet",
+"foto": "postacie/konfederaci.jpg",
+"m": {
+"top": "Autorytet",
+"soj": [
+[
+[
+"Stefan Czarniecki",
+"Paweł Sapieha"
+],
+2,
+0
+]
+]
+}
+}
+]
