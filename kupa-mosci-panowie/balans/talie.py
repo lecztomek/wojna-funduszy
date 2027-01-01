@@ -128,7 +128,7 @@ NOWA = [
     _k('Konfederaci', 'Autorytet', 2, sab='Autorytet'),
 ]
 # karty bez efektu: cytat w panelu na dole, żeby wszystkie karty wyglądały tak samo; | = nowa linia
-# Wszystkie dosłownie z Trylogii (tekst: Wolne Lektury). Mówi je postać z karty; u Dworu kanclerz, u Kiemlicza pyta syn Kosma.
+# Dosłownie z Trylogii (tekst: Wolne Lektury), tylko Janusz „Bogusław!!!” na życzenie właściciela. Mówi je postać z karty; u Dworu kanclerz, u Kiemlicza pyta syn Kosma.
 PRZYDOMEK = {'Adam Nowowiejski': '„Pociągnę i ja|z panem pułkownikiem”', 'Kozacy zaporoscy': '„Na pohybel!”', 'Jan Skrzetuski': '„Na żołnierskim my chlebie,|nie na dworskim chowani”', 'Michał Wołodyjowski': '„Nic to!”',
-             'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Nie jestem eks-królowi|przyjacielem”',
+             'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Bogusław!!!”',
              'Jan Kazimierz': '„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”', 'Dwór królewski': '„Uszom się nie chce|wierzyć!”'}
