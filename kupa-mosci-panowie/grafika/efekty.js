@@ -9,11 +9,11 @@ const font = ['GrenzeGotisch-SemiBold', 'Alegreya-SemiBold'].map((p, i) => `@fon
 // twarze: nazwa na portrecie, środek i bok kwadratu w pikselach zdjęcia
 const T = {
   'Andrzej Kmicic': ['Kmicic', 385, 395, 430], 'Michał Wołodyjowski': ['Wołodyjowski', 310, 400, 400], 'Roch Kowalski': ['Roch', 390, 400, 430], 'Ketling': ['Ketling', 355, 350, 270],
-  'Jan Skrzetuski': ['Skrzetuski', 350, 370, 340], 'Adam Nowowiejski': ['Nowowiejski', 483, 200, 300], 'Longinus Podbipięta': ['Longinus', 445, 355, 310], 'Jurko Bohun': ['Bohun', 543, 240, 300],
+  'Jan Skrzetuski': ['Skrzetuski', 350, 370, 340], 'Soroka': ['Soroka', 410, 300, 480], 'Longinus Podbipięta': ['Longinus', 445, 355, 310], 'Jurko Bohun': ['Bohun', 543, 240, 300],
   'Stefan Czarniecki': ['Czarniecki', 418, 190, 210], 'Tuhaj-bej': ['Tuhaj-bej', 430, 500, 560], 'Husaria': ['Husaria', 345, 450, 340], 'Kozacy zaporoscy': ['Kozacy', 408, 396, 270],
   'Jan Onufry Zagłoba': ['Zagłoba', 416, 350, 400], 'Bogusław Radziwiłł': ['Bogusław', 475, 365, 400], 'Azja Tuhajbejowicz': ['Azja', 424, 210, 300], 'Basia Wołodyjowska': ['Basia', 487, 225, 320],
-  'Bohdan Chmielnicki': ['Chmielnicki', 455, 430, 470], 'Stary Kiemlicz': ['Kiemlicz', 595, 416, 330], 'Generał Müller': ['Müller', 495, 404, 400], 'Szwedzki zwiad': ['Szwedzi', 448, 277, 280], 'Dwór królewski': ['Dwór', 490, 300, 300],
-  'Rzędzian': ['Rzędzian', 495, 440, 500], 'Kuklinowski': ['Kuklinowski', 428, 290, 300], 'Oleńka Billewiczówna': ['Oleńka', 416, 440, 480], 'Ksiądz Kordecki': ['Kordecki', 440, 360, 230], 'Tatarski zwiad': ['Tatarzy', 376, 430, 420],
+  'Bohdan Chmielnicki': ['Chmielnicki', 455, 430, 470], 'Stary Kiemlicz': ['Kiemlicz', 595, 416, 330], 'Generał Müller': ['Müller', 495, 404, 400], 'Sakowicz': ['Sakowicz', 480, 290, 480], 'Braun': ['Braun', 385, 320, 520],
+  'Rzędzian': ['Rzędzian', 495, 440, 500], 'Kuklinowski': ['Kuklinowski', 428, 290, 300], 'Oleńka Billewiczówna': ['Oleńka', 416, 430, 640], 'Ksiądz Kordecki': ['Kordecki', 440, 360, 230], 'Tatarski zwiad': ['Tatarzy', 376, 430, 420],
   'Janusz Radziwiłł': ['Janusz', 500, 400, 370], 'Karol Gustaw': ['Karol Gustaw', 340, 420, 470], 'Jan Kazimierz': ['Jan Kazimierz', 428, 425, 320], 'Jan Sobieski': ['Sobieski', 424, 370, 270], 'Islam Girej': ['Islam Girej', 468, 440, 620],
   'Krzysia Drohojowska': ['Krzysia', 535, 220, 310], 'Helena Kurcewiczówna': ['Helena', 357, 390, 460], 'Jeremi Wiśniowiecki': ['Jeremi', 468, 390, 350],
 };
@@ -23,8 +23,9 @@ const NR = { Szabla: 1, Fortel: 2, Autorytet: 3 }, MN = { Szabla: 'Szable', Fort
 const kafelki = (m, d) => {
   const o = [];
   for (const [c, v, kazdy] of m.soj || []) o.push(!Array.isArray(c) ? { znakPkt: `+${v}`, haslo: 'za każdą, którą mam', znak: c, tekst: 'moja ' + c } : { znakPkt: `+${v}`, haslo: c.length === 1 ? 'gdy mam' : kazdy ? 'za każdego, kogo mam' : 'gdy mam choć jednego', twarze: c });
-  for (const [c, v] of m.konf || []) o.push({ wrog: 1, znakPkt: `+${v}`, haslo: 'gdy wróg ma kogoś z nich', twarze: c });
+  for (const [c, v] of m.konf || []) o.push({ wrog: 1, znakPkt: `+${v}`, haslo: c.length > 1 ? 'gdy wróg ma kogoś z nich' : 'gdy wróg ma', twarze: c });
   if (m.pada) o.push({ wrog: 1, znakPkt: '0', haslo: m.pada.length > 1 ? 'dla mnie, gdy wróg ma kogoś' : 'dla mnie, gdy wróg ma', twarze: m.pada });
+  if (m.front) o.push({ wrog: 1, haslo: 'Przechodzi do wroga, który ma', twarze: m.front });
   if (m.top) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', znak: m.top, tekst: NAJ[m.top] });
   // niepowtarzalne: każda tylko na jednej karcie
   if (m.ochr) o.push({ haslo: 'Wróg im nie szkodzi', znak: m.ochr, tekst: 'moje ' + MN[m.ochr] });

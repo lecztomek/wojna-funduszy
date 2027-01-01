@@ -18,6 +18,7 @@ def opis(m):
                      wieztop='Wróg nie może wymienić najwyższej Szabli', sab='Autorytety wroga nie dostają premii',
                      zwiad='Na początku rundy podglądam następne wydarzenie', zmiana='Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch').items():
         if k in m: return 'Sztuczka', t
+    if 'front' in m: return 'Sztuczka', 'Przechodzi na stronę wroga, gdy wróg ma: ' + ', '.join(m['front'])
     return 'Słaby punkt', '0 dla mnie, gdy wróg ma: ' + ', '.join(m['pada'])
 for nr, r in enumerate(R, 1):
     k = d[r['Nazwa']]; assert k['k'] == r['Kategoria']; r.update(Nr=nr, Pkt=k['p'], Zdolnosc=opis(k['m'])[0], Efekt=opis(k['m'])[1])  # do czytania; na karcie rysuje grafika/efekty.js

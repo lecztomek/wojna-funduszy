@@ -32,7 +32,8 @@ class Talia:
             if isinstance(x, str): return (1 << s.n) - 1 if x == '*' else s.mk[KAT.index(x)]
             return sum(1 << ix[a] for a in x)
         g = lambda p: [m(k['m'].get(p)) for k in karty]
-        s.blok, s.sab, s.zakaz, s.wiez, s.elim, s.ochr, s.pada = map(g, ('blok', 'sab', 'zakaz', 'wiez', 'elim', 'ochr', 'pada'))
+        s.blok, s.sab, s.zakaz, s.wiez, s.elim, s.ochr, s.pada, s.front = map(g, ('blok', 'sab', 'zakaz', 'wiez', 'elim', 'ochr', 'pada', 'front'))
+        s.zmf = sum(1 << i for i, x in enumerate(s.front) if x)  # karty, które punktują dla posiadacza wskazanej postaci
         s.soj = [[(m(c) & ~(1 << i), v, kazdy) for c, v, kazdy in k['m'].get('soj', [])] for i, k in enumerate(karty)]
         s.konf = [[(m(c), v) for c, v in k['m'].get('konf', [])] for k in karty]
         s.top = [KAT.index(k['m']['top']) if 'top' in k['m'] else -1 for k in karty]
@@ -48,11 +49,11 @@ class Talia:
 
     def licz(s, me, wrogowie, e, log=None):
         """Punkty [Szabla, Fortel, Autorytet] drużyny `me`; e = nr wydarzenia albo -1 (średnio po wydarzeniach)."""
-        ob = sb = pr = ws = 0; topy = []
+        ob = sb = pr = ws = prw = 0; topy = []
         for o in wrogowie:
             ws |= o
             for i in bity(o):
-                ob |= s.blok[i]; sb |= s.sab[i]
+                ob |= s.blok[i]; sb |= s.sab[i]; prw |= s.ochr[i] & o
                 if s.top[i] >= 0: topy.append((s.top[i], i))
         for i in bity(me): pr |= s.ochr[i]
         ob &= ~pr; sb &= ~pr
@@ -67,6 +68,9 @@ class Talia:
             we, v = s.wyd[i]
             if v: b += (v if e in we else 0) if e >= 0 else v * len(we) / 12
             if s.pada[i] & ws and not pr >> i & 1: w[i] = 0; continue
+            if s.front[i] & ws and not pr >> i & 1:
+                if log is not None: log.append(('front', i, s.pkt[i]))
+                w[i] = 0; continue
             if b and sb >> i & 1:
                 if log is not None: log.append(('sab', i, b))
                 b = 0
@@ -83,6 +87,8 @@ class Talia:
                 w[i] = 0
         r = [0, 0, 0]
         for i, v in w.items(): r[s.kat[i]] += v
+        for i in bity(s.zmf & ws & ~prw):
+            if s.front[i] & me: r[s.kat[i]] += s.pkt[i]
         return r
 
 
@@ -102,7 +108,7 @@ class Partia:
         g.odrz = []; g.rece = [[g.talia.pop() for _ in range(8 if n == 2 else 7)] for _ in range(n)]
         g.start = [list(r) for r in g.rece]; g.st = [0] * n; g.uzyte = 0; g.pz = [0] * n; g.wiedza = [None] * n
         if o.get('rund'): g.rund = o['rund']; g.wagi = (1,) * (g.rund - 1) + (3,)
-        g.S = dict(bonusy=0, druzyny=0, zbonusem=0, pkt=0, pktbonus=0, blok=0, sab=0, elim=0, zakaz=0, wiez=0, chron=0, przetas=0,
+        g.S = dict(bonusy=0, druzyny=0, zbonusem=0, pkt=0, pktbonus=0, front=0, blok=0, sab=0, elim=0, zakaz=0, wiez=0, chron=0, przetas=0,
                    remisy=0, marg=0, rundy=0, wym=0, zmiana=0, interrund=0, duetow=0, wolne=0, wiezgracz=0, zablok=0, bezruchu=0, pogon=0)
         g.nastole = [0] * T.n; g.zagrane = [0] * T.n; g.wartosc = [0.] * T.n; g.hist = []; g.pktrund = []; g.akt = [0] * T.n
 

@@ -84,21 +84,21 @@ PELNA = [
     dict(n='Konfederaci', k='Autorytet', p=0, z='Bunt', t='Najwyższy Autorytet każdego przeciwnika nie punktuje. +2 za Czarnieckiego lub Sapiehę.', m=dict(top='Autorytet', soj=[(['Stefan Czarniecki', 'Paweł Sapieha'], 2, 0)])),
 ]
 
-# NOWA = talia w grze. Karta ma jeden efekt albo żaden, cztery zwykłe rodzaje efektów + osiem niepowtarzalnych
+# NOWA = talia w grze. Karta ma jeden efekt albo żaden, cztery zwykłe rodzaje efektów + sztuczki; `front` (Roch, Braun): punktuje dla wroga, który ma wskazaną postać
 # (Zagłoba zmiana, Rzędzian odz, Tatarzy zwiad, Czarniecki mob, Kordecki ochr, Sobieski za Szable, Bohun wieztop, Konfederaci sab).
 def _k(n, k, p, **m): return dict(n=n, k=k, p=p, m=m)
 def _za(v, *kto): return [(list(kto), v, 1)]   # +v za każdego, kogo mam
 def _gdy(v, *kto): return [(list(kto), v)]     # +v, gdy wróg ma kogoś z nich
 NOWA = [
-    _k('Andrzej Kmicic', 'Szabla', 4, pada=['Bogusław Radziwiłł', 'Janusz Radziwiłł']),
+    _k('Andrzej Kmicic', 'Szabla', 4, konf=_gdy(2, 'Bogusław Radziwiłł')),
     _k('Jurko Bohun', 'Szabla', 3, wieztop='Szabla'),
-    _k('Adam Nowowiejski', 'Szabla', 3),
+    _k('Soroka', 'Szabla', 1, soj=_za(3, 'Andrzej Kmicic', 'Stary Kiemlicz')),
     _k('Kozacy zaporoscy', 'Szabla', 3),
     _k('Jan Skrzetuski', 'Szabla', 2),
     _k('Michał Wołodyjowski', 'Szabla', 2),
     _k('Ketling', 'Szabla', 2, soj=_za(2, 'Michał Wołodyjowski', 'Krzysia Drohojowska', 'Basia Wołodyjowska')),
     _k('Tuhaj-bej', 'Szabla', 2, soj=_za(2, 'Azja Tuhajbejowicz', 'Bohdan Chmielnicki', 'Tatarski zwiad')),
-    _k('Roch Kowalski', 'Szabla', 1, soj=_za(3, 'Jan Onufry Zagłoba', 'Michał Wołodyjowski', 'Basia Wołodyjowska')),
+    _k('Roch Kowalski', 'Szabla', 4, front=['Jan Onufry Zagłoba']),
     _k('Longinus Podbipięta', 'Szabla', 1, soj=_za(3, 'Jan Skrzetuski', 'Michał Wołodyjowski', 'Jan Onufry Zagłoba')),
     _k('Stefan Czarniecki', 'Szabla', 2, mob=1),
     _k('Husaria', 'Szabla', 0, top='Fortel'),
@@ -108,18 +108,18 @@ NOWA = [
     _k('Tatarski zwiad', 'Fortel', 2, zwiad=1),
     _k('Rzędzian', 'Fortel', 3, odz=1),
     _k('Basia Wołodyjowska', 'Fortel', 2),
-    _k('Kuklinowski', 'Fortel', 2, konf=_gdy(3, 'Andrzej Kmicic', 'Ksiądz Kordecki', 'Stary Kiemlicz')),
+    _k('Kuklinowski', 'Fortel', 2, konf=_gdy(3, 'Andrzej Kmicic', 'Ksiądz Kordecki')),
     _k('Bohdan Chmielnicki', 'Fortel', 2, soj=_za(2, 'Jurko Bohun', 'Kozacy zaporoscy')),
     _k('Generał Müller', 'Fortel', 1, top='Autorytet'),
-    _k('Szwedzki zwiad', 'Fortel', 1, konf=_gdy(4, 'Andrzej Kmicic', 'Jan Kazimierz', 'Michał Wołodyjowski', 'Ksiądz Kordecki')),
+    _k('Sakowicz', 'Fortel', 1, konf=_gdy(4, 'Andrzej Kmicic', 'Soroka', 'Braun', 'Oleńka Billewiczówna')),
     _k('Jan Onufry Zagłoba', 'Fortel', 1, zmiana=1),
     _k('Horpyna', 'Fortel', 0, top='Szabla'),
-    _k('Karol Gustaw', 'Autorytet', 4, pada=['Stefan Czarniecki']),
+    _k('Karol Gustaw', 'Autorytet', 4, pada=['Stefan Czarniecki', 'Roch Kowalski']),
     _k('Jan Sobieski', 'Autorytet', 2, soj=[('Szabla', 1, 1)]),
     _k('Janusz Radziwiłł', 'Autorytet', 3),
     _k('Jan Kazimierz', 'Autorytet', 3),
-    _k('Dwór królewski', 'Autorytet', 3),
-    _k('Oleńka Billewiczówna', 'Autorytet', 2, soj=_za(2, 'Andrzej Kmicic', 'Stary Kiemlicz', 'Jan Kazimierz')),
+    _k('Braun', 'Autorytet', 4, front=['Oleńka Billewiczówna']),
+    _k('Oleńka Billewiczówna', 'Autorytet', 2, soj=_za(3, 'Andrzej Kmicic', 'Ketling')),
     _k('Islam Girej', 'Autorytet', 2, soj=_za(2, 'Bohdan Chmielnicki', 'Tuhaj-bej', 'Tatarski zwiad')),
     _k('Krzysia Drohojowska', 'Autorytet', 2, soj=_za(2, 'Ketling', 'Basia Wołodyjowska', 'Michał Wołodyjowski')),
     _k('Ksiądz Kordecki', 'Autorytet', 2, ochr='Autorytet'),
@@ -128,7 +128,7 @@ NOWA = [
     _k('Konfederaci', 'Autorytet', 2, sab='Autorytet'),
 ]
 # karty bez efektu: cytat w panelu na dole, żeby wszystkie karty wyglądały tak samo; | = nowa linia
-# Dosłownie z Trylogii (tekst: Wolne Lektury), tylko Janusz „Bogusław!!!” na życzenie właściciela. Mówi je postać z karty; u Dworu kanclerz, u Kiemlicza pyta syn Kosma.
-PRZYDOMEK = {'Adam Nowowiejski': '„Pociągnę i ja|z panem pułkownikiem”', 'Kozacy zaporoscy': '„Na pohybel!”', 'Jan Skrzetuski': '„Na żołnierskim my chlebie,|nie na dworskim chowani”', 'Michał Wołodyjowski': '„Nic to!”',
+# Dosłownie z Trylogii (tekst: Wolne Lektury), tylko Janusz „Bogusław!!!” na życzenie właściciela. Mówi je postać z karty; u Kiemlicza pyta syn Kosma.
+PRZYDOMEK = {'Kozacy zaporoscy': '„Na pohybel!”', 'Jan Skrzetuski': '„Na żołnierskim my chlebie,|nie na dworskim chowani”', 'Michał Wołodyjowski': '„Nic to!”',
              'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Bogusław!!!”',
-             'Jan Kazimierz': '„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”', 'Dwór królewski': '„Uszom się nie chce|wierzyć!”'}
+             'Jan Kazimierz': '„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”'}

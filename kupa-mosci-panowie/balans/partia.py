@@ -18,6 +18,7 @@ for nr, (n, z) in enumerate([(2, 11), (2, 12), (2, 13), (3, 14)], 1):
             for i in bity(g.st[p]):
                 x = T.nazwy[i]
                 if not kat[T.kat[i]]: x = f'~~{x}~~'
+                elif any(t == 'front' and j == i for t, j, _ in log): x += ' (**zmienił front**: punkty dla wroga)'
                 elif i in bl: x += ' (**zablokowana**)'
                 else: x += f' ({T.pkt[i]}+{bo[i]})' if i in bo else f' ({T.pkt[i]})'
                 o.append(x + (' ←nowa' if r and not byly[p] >> i & 1 else ''))

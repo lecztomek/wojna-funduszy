@@ -7,16 +7,17 @@ Karta ma **jeden efekt albo żaden**. Cztery zwykłe rodzaje efektów:
 - **Blokada**, „Wróg: nie punktuje najwyższa Szabla”: karta tej cechy z największą liczbą w znaku (bez premii) daje 0. Działa na każdego przeciwnika. Przy remisie wybiera właściciel efektu.
 - **Słaby punkt**, „0 dla mnie, gdy wróg ma”: karta nie punktuje, dopóki pokazana postać leży u przeciwnika.
 
-Osiem niepowtarzalnych sztuczek (każda tylko na jednej karcie):
+Sztuczki:
 
 - **Zagłoba**: leży na stole na początku rundy → raz na partię dobierz drugie wydarzenie i wybierz jedno; potem żeton „Zużyte”.
 - **Rzędzian**: przy wystawieniu możesz zamienić kartę z ręki na dowolną z odrzuconych.
 - **Tatarski zwiad**: leży na stole na początku rundy → podejrzyj następne wydarzenie.
 - **Czarniecki**: leży na stole na początku rundy → możesz zrobić dodatkową, jawną wymianę.
-- **Kordecki**: na twoje Autorytety nie działa blokada, słaby punkt ani utrata premii.
+- **Kordecki**: na twoje Autorytety nie działa blokada, słaby punkt, utrata premii ani zmiana strony.
 - **Sobieski**: +1 za każdą twoją Szablę, także gdy Szable nie punktują.
 - **Bohun**: wróg nie może wymienić swojej najwyższej Szabli (remis: wybiera właściciel Bohuna).
 - **Konfederaci**: Autorytety wroga nie dostają premii.
+- **Roch i Braun**: gdy wróg ma Zagłobę (Roch) albo Oleńkę (Braun), liczba ze znaku tej karty liczy się jemu, nie tobie. Karta dalej leży u ciebie, blokada jej wtedy nie dotyczy.
 
 Karta, która nie punktuje, nadal działa i liczy się do cudzych premii. Słabe postacie (Zagłoba, Wołodyjowski, Basia, Skrzetuski) są za to w wielu kombosach.
 

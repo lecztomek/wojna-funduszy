@@ -17,14 +17,14 @@ def pobierz(i):
 # nazwa: (id zdjęcia, środek x, środek y, wysokość kadru), wszystko w ułamkach zdjęcia
 P = {
  'andrzej_kmicic': (1101567, .5, .5, 1), 'michal_wolodyjowski': (1136814, .62, .5, 1), 'ketling': (1136813, .27, .5, .92),
- 'jan_skrzetuski': (490824, .5, .36, .64), 'adam_nowowiejski': (1136822, .5, .5, 1), 'longinus_podbipieta': (490822, .5, .32, .64),
+ 'jan_skrzetuski': (490824, .5, .36, .64), 'soroka': (1101569, .72, .36, .66), 'longinus_podbipieta': (490822, .5, .32, .64),
  'jurko_bohun': (490823, .5, .32, .64), 'tuhaj_bej': (490827, .5, .42, .64), 'husaria': (490819, .5, .36, .64), 'kozacy_zaporoscy': (490798, .55, .5, 1),
  'jan_onufry_zagloba': (1101575, .5, .5, 1), 'boguslaw_radziwill': (1101584, .5, .5, 1), 'azja_tuhajbejowicz': (1136804, .24, .42, .72),
  'basia_wolodyjowska': (1136816, .62, .5, 1), 'rzedzian': (490813, .5, .4, .64), 'kuklinowski': (1101560, .775, .47, .36), 'stary_kiemlicz': (1101552, .2, .55, .6),
- 'general_muller': (1101560, .95, .38, .35), 'bohdan_chmielnicki': (490793, .6, .5, 1), 'tatarski_zwiad': (490776, .5, .5, 1), 'szwedzki_zwiad': (1101560, .2, .5, 1),
+ 'general_muller': (1101560, .95, .38, .35), 'bohdan_chmielnicki': (490793, .6, .5, 1), 'tatarski_zwiad': (490776, .5, .5, 1),
  'olenka_billewiczowna': (1101599, .5, .4, .64), 'ksiadz_kordecki': (1101576, .52, .62, .62), 'janusz_radziwill': (1101587, .5, .36, .64),
  'jan_kazimierz': (1101596, .5, .4, .64), 'jan_sobieski': (1136812, .32, .55, .88), 'krzysia_drohojowska': (1136829, .7, .5, 1), 'helena_kurcewiczowna': (490771, .5, .5, 1),
- 'jeremi_wisniowiecki': (490814, .5, .36, .64), 'dwor_krolewski': (490775, .5, .5, 1), 'konfederaci': (1101568, .45, .5, 1),
+ 'jeremi_wisniowiecki': (490814, .5, .36, .64), 'konfederaci': (1101568, .45, .5, 1),
  'horpyna': (490812, .5, .37, .643), 'islam_girej': (490825, .5, .36, .643),
 }
 W = {
@@ -54,6 +54,8 @@ for folder, M in (('postacie', P), ('wydarzenia', W)):
 INNE = {
  'stefan_czarniecki': ('https://lh3.googleusercontent.com/ci/ACXH6OORNyuNelgvfDwML1MXiF6m_PZ6G7kLI7d9YMx352JNyscjOcuWTNuCzWKO9zwtFEtQaQHF4g=w1600', 540, 475, 470),
  'karol_gustaw': ('https://fototeka.fn.org.pl/public/cache3/1-F-2480-1853-1500x.jpg', 690, 537, 1074),  # Leon Niemczyk
+ 'braun': ('https://fototeka.fn.org.pl/public/cache3/1-F-2480-1055-1500x.jpg', 905, 1600, 1250),  # Jerzy Fedorowicz
+ 'sakowicz': ('https://fototeka.fn.org.pl/public/cache3/1-F-2480-704-1500x.jpg', 355, 430, 690),  # Leszek Herdegen
 }
 for n, (u, cx, cy, hh) in INNE.items():
     im = Image.open(BytesIO(subprocess.run(['curl', '-sf', '-m', '30', u], capture_output=True, check=True).stdout)).convert('RGB'); ww = hh * 786 / 834

@@ -5,9 +5,13 @@
 "k": "Szabla",
 "foto": "postacie/andrzej_kmicic.jpg",
 "m": {
-"pada": [
-"Bogusław Radziwiłł",
-"Janusz Radziwiłł"
+"konf": [
+[
+[
+"Bogusław Radziwiłł"
+],
+2
+]
 ]
 },
 "d": ""
@@ -26,16 +30,8 @@
 "k": "Szabla",
 "foto": "postacie/roch_kowalski.jpg",
 "m": {
-"soj": [
-[
-[
-"Jan Onufry Zagłoba",
-"Michał Wołodyjowski",
-"Basia Wołodyjowska"
-],
-3,
-1
-]
+"front": [
+"Jan Onufry Zagłoba"
 ]
 },
 "d": ""
@@ -70,11 +66,22 @@
 },
 {
 "nr": 6,
-"n": "Adam Nowowiejski",
+"n": "Soroka",
 "k": "Szabla",
-"foto": "postacie/adam_nowowiejski.jpg",
-"m": {},
-"d": "„Pociągnę i ja|z panem pułkownikiem”"
+"foto": "postacie/soroka.jpg",
+"m": {
+"soj": [
+[
+[
+"Andrzej Kmicic",
+"Stary Kiemlicz"
+],
+3,
+1
+]
+]
+},
+"d": ""
 },
 {
 "nr": 7,
@@ -212,8 +219,7 @@
 [
 [
 "Andrzej Kmicic",
-"Ksiądz Kordecki",
-"Stary Kiemlicz"
+"Ksiądz Kordecki"
 ],
 3
 ]
@@ -280,17 +286,17 @@
 },
 {
 "nr": 24,
-"n": "Szwedzki zwiad",
+"n": "Sakowicz",
 "k": "Fortel",
-"foto": "postacie/szwedzki_zwiad.jpg",
+"foto": "postacie/sakowicz.jpg",
 "m": {
 "konf": [
 [
 [
 "Andrzej Kmicic",
-"Jan Kazimierz",
-"Michał Wołodyjowski",
-"Ksiądz Kordecki"
+"Soroka",
+"Braun",
+"Oleńka Billewiczówna"
 ],
 4
 ]
@@ -308,10 +314,9 @@
 [
 [
 "Andrzej Kmicic",
-"Stary Kiemlicz",
-"Jan Kazimierz"
+"Ketling"
 ],
-2,
+3,
 1
 ]
 ]
@@ -343,7 +348,8 @@
 "foto": "postacie/karol_gustaw.jpg",
 "m": {
 "pada": [
-"Stefan Czarniecki"
+"Stefan Czarniecki",
+"Roch Kowalski"
 ]
 },
 "d": ""
@@ -454,11 +460,15 @@
 },
 {
 "nr": 35,
-"n": "Dwór królewski",
+"n": "Braun",
 "k": "Autorytet",
-"foto": "postacie/dwor_krolewski.jpg",
-"m": {},
-"d": "„Uszom się nie chce|wierzyć!”"
+"foto": "postacie/braun.jpg",
+"m": {
+"front": [
+"Oleńka Billewiczówna"
+]
+},
+"d": ""
 },
 {
 "nr": 36,
