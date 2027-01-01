@@ -1,0 +1,121 @@
+{
+  "canvas": [
+    1024,
+    1536
+  ],
+  "background": "ramki/zaslepka.png",
+  "assets": {
+    "ramy": {
+      "1": "ramki/rama_1.png",
+      "2": "ramki/rama_2.png",
+      "3": "ramki/rama_3.png"
+    }
+  },
+  "place": {
+    "photo": {
+      "key": "Foto",
+      "at": {
+        "x": 158,
+        "y": 258
+      },
+      "size": {
+        "w": 786,
+        "h": 834
+      },
+      "mode": "cover"
+    },
+    "value_icons": [
+      {
+        "key": "Rama",
+        "assets_group": "ramy",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "draw_icon": {
+          "w": 1024,
+          "h": 1536
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "key": "Nazwa",
+      "xy": [
+        296,
+        42
+      ],
+      "max_width": 652,
+      "max_height": 170,
+      "max_lines": 2,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
+      "size": 86,
+      "line_height": 76,
+      "color": "#2B1A0E"
+    },
+    {
+      "key": "Pkt",
+      "xy": [
+        59,
+        80
+      ],
+      "max_width": 200,
+      "max_height": 180,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/Cinzel-ExtraBold.ttf",
+      "size": 150,
+      "color": "#FBEFCF",
+      "stroke": 6,
+      "stroke_color": "#1C110A"
+    },
+    {
+      "key": "Zdolnosc",
+      "xy": [
+        279,
+        1100
+      ],
+      "max_width": 544,
+      "max_height": 68,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
+      "size": 56,
+      "color": "#FFF6E0"
+    },
+    {
+      "key": "Efekt",
+      "xy": [
+        186,
+        1182
+      ],
+      "max_width": 730,
+      "max_height": 250,
+      "max_lines": 4,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/Alegreya-SemiBold.ttf",
+      "size": 55,
+      "line_height": 61,
+      "color": "#2B1A0E"
+    },
+    {
+      "key": "Nazwa",
+      "rotate": 90,
+      "xy": [
+        42,
+        330
+      ],
+      "max_width": 1130,
+      "max_height": 92,
+      "align": "left",
+      "valign": "middle",
+      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
+      "size": 78,
+      "color": "#FBEFCF"
+    }
+  ]
+}

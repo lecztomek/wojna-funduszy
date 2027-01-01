@@ -23,7 +23,7 @@ Rules:
 ## Project
 
 - Katalog główny: gra „Wojna Funduszy" (karty, plansza, zasady) i wspólna maszynka do kart. Plików starej gry nie zmieniać bez prośby; zmiany w maszynce muszą być zgodne ze starymi layoutami.
-- Nowej gry planszowej (ani jej prób) nie wrzucać do tego repo bez wyraźnej prośby.
+- `kupa-mosci-panowie/`: osobna gra karciana „Kupą, mości panowie!" z własną instrukcją w `CLAUDE.md` i własną kopią maszynki. Kadrów z filmów nie commitować.
 - Skończone zmiany commitować i wypychać prosto na `main`, bez pytania.
 - Repo ma ~280 MB grafik: nie otwierać obrazów i PDF-ów bez potrzeby.
 

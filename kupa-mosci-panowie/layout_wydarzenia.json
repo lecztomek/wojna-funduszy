@@ -1,0 +1,101 @@
+{
+  "canvas": [
+    1024,
+    1536
+  ],
+  "background": "ramki/zaslepka_wydarzenie.png",
+  "assets": {
+    "ramy_w": {
+      "Rama": "ramki/rama_wydarzenie.png"
+    },
+    "znaki": {
+      "Szabla": "ramki/znak_szabla.png",
+      "Fortel": "ramki/znak_fortel.png",
+      "Autorytet": "ramki/znak_autorytet.png"
+    }
+  },
+  "place": {
+    "photo": {
+      "key": "Foto",
+      "at": {
+        "x": 80,
+        "y": 258
+      },
+      "size": {
+        "w": 864,
+        "h": 834
+      },
+      "mode": "cover"
+    },
+    "icon_rows": [
+      {
+        "assets_group": "ramy_w",
+        "keys": [
+          "Rama"
+        ],
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "flow": "flat",
+        "repeat_mode": "once",
+        "draw_icon": {
+          "w": 1024,
+          "h": 1536
+        }
+      },
+      {
+        "assets_group": "znaki",
+        "keys": [
+          "Szabla",
+          "Fortel",
+          "Autorytet"
+        ],
+        "at": {
+          "x": 512,
+          "y": 1186
+        },
+        "flow": "flat",
+        "anchor": "center",
+        "repeat_mode": "once",
+        "draw_icon": {
+          "w": 236,
+          "h": 248
+        },
+        "gap_x": 24
+      }
+    ]
+  },
+  "texts": [
+    {
+      "key": "Nazwa",
+      "xy": [
+        66,
+        58
+      ],
+      "max_width": 892,
+      "max_height": 150,
+      "max_lines": 2,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
+      "size": 84,
+      "line_height": 76,
+      "color": "#2B1A0E"
+    },
+    {
+      "value": "Punktują",
+      "xy": [
+        240,
+        1100
+      ],
+      "max_width": 544,
+      "max_height": 68,
+      "align": "center",
+      "valign": "middle",
+      "font": "fonty/GrenzeGotisch-SemiBold.ttf",
+      "size": 56,
+      "color": "#FFF6E0"
+    }
+  ]
+}
