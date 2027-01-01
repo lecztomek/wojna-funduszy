@@ -4,7 +4,7 @@ Karta ma **jeden efekt albo żaden**. Cztery zwykłe rodzaje efektów:
 
 - **Kombos**, „+2 za każdego, kogo mam”: premia za każdą pokazaną postać w twojej drużynie.
 - **Polowanie**, „+4 gdy wróg ma kogoś z nich”: premia raz, gdy choć jedna z nich leży u przeciwnika (przy 3 graczach: u któregokolwiek).
-- **Blokada**, „Wróg: nie punktuje najwyższa Szabla”: karta tej cechy z największą liczbą w znaku (bez premii) daje 0. Działa na każdego przeciwnika. Przy remisie wybiera właściciel efektu.
+- **Blokada**, „Wróg: nie punktuje najwyższa Szabla”: karta tej cechy z największą liczbą w znaku (bez premii) daje 0. Działa na każdego przeciwnika. Przy remisie wybiera właściciel efektu. Bogusław blokuje konkretną postać: Kmicica.
 - **Słaby punkt**, „0 dla mnie, gdy wróg ma”: karta nie punktuje, dopóki pokazana postać leży u przeciwnika.
 
 Sztuczki:

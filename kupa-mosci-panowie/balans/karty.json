@@ -5,12 +5,14 @@
 "k": "Szabla",
 "foto": "postacie/andrzej_kmicic.jpg",
 "m": {
-"konf": [
+"soj": [
 [
 [
-"Bogusław Radziwiłł"
+"Janusz Radziwiłł",
+"Stary Kiemlicz"
 ],
-2
+3,
+1
 ]
 ]
 },
@@ -177,7 +179,7 @@
 "k": "Fortel",
 "foto": "postacie/boguslaw_radziwill.jpg",
 "m": {
-"pada": [
+"blok": [
 "Andrzej Kmicic"
 ]
 },

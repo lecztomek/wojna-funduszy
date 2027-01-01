@@ -90,7 +90,7 @@ def _k(n, k, p, **m): return dict(n=n, k=k, p=p, m=m)
 def _za(v, *kto): return [(list(kto), v, 1)]   # +v za każdego, kogo mam
 def _gdy(v, *kto): return [(list(kto), v)]     # +v, gdy wróg ma kogoś z nich
 NOWA = [
-    _k('Andrzej Kmicic', 'Szabla', 4, konf=_gdy(2, 'Bogusław Radziwiłł')),
+    _k('Andrzej Kmicic', 'Szabla', 4, soj=_za(3, 'Janusz Radziwiłł', 'Stary Kiemlicz')),
     _k('Jurko Bohun', 'Szabla', 3, wieztop='Szabla'),
     _k('Soroka', 'Szabla', 1, soj=_za(3, 'Andrzej Kmicic', 'Stary Kiemlicz')),
     _k('Kozacy zaporoscy', 'Szabla', 3),
@@ -102,7 +102,7 @@ NOWA = [
     _k('Longinus Podbipięta', 'Szabla', 1, soj=_za(3, 'Jan Skrzetuski', 'Michał Wołodyjowski', 'Jan Onufry Zagłoba')),
     _k('Stefan Czarniecki', 'Szabla', 2, mob=1),
     _k('Husaria', 'Szabla', 0, top='Fortel'),
-    _k('Bogusław Radziwiłł', 'Fortel', 4, pada=['Andrzej Kmicic']),
+    _k('Bogusław Radziwiłł', 'Fortel', 3, blok=['Andrzej Kmicic']),
     _k('Azja Tuhajbejowicz', 'Fortel', 3),
     _k('Stary Kiemlicz', 'Fortel', 3),
     _k('Tatarski zwiad', 'Fortel', 2, zwiad=1),

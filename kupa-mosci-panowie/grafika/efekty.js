@@ -26,6 +26,7 @@ const kafelki = (m, d) => {
   for (const [c, v] of m.konf || []) o.push({ wrog: 1, znakPkt: `+${v}`, haslo: c.length > 1 ? 'gdy wróg ma kogoś z nich' : 'gdy wróg ma', twarze: c });
   if (m.pada) o.push({ wrog: 1, znakPkt: '0', haslo: m.pada.length > 1 ? 'dla mnie, gdy wróg ma kogoś' : 'dla mnie, gdy wróg ma', twarze: m.pada });
   if (m.front) o.push({ wrog: 1, haslo: 'Przechodzi do wroga, który ma', twarze: m.front });
+  if (m.blok) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', twarze: m.blok });
   if (m.top) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', znak: m.top, tekst: NAJ[m.top] });
   // niepowtarzalne: każda tylko na jednej karcie
   if (m.ochr) o.push({ haslo: 'Wróg im nie szkodzi', znak: m.ochr, tekst: 'moje ' + MN[m.ochr] });

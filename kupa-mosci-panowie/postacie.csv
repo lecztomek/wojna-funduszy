@@ -1,5 +1,5 @@
 Rama;Kategoria;Nazwa;Pkt;Zdolnosc;Efekt;Foto;Nr
-1;Szabla;Andrzej Kmicic;4;Polowanie;+2, gdy wróg ma kogoś z nich: Bogusław Radziwiłł;postacie/andrzej_kmicic.jpg;1
+1;Szabla;Andrzej Kmicic;4;Kombos;+3 za każdego, kogo mam: Janusz Radziwiłł, Stary Kiemlicz;postacie/andrzej_kmicic.jpg;1
 1;Szabla;Michał Wołodyjowski;2;;;postacie/michal_wolodyjowski.jpg;2
 1;Szabla;Roch Kowalski;4;Sztuczka;Przechodzi na stronę wroga, gdy wróg ma: Jan Onufry Zagłoba;postacie/roch_kowalski.jpg;3
 1;Szabla;Ketling;2;Kombos;+2 za każdego, kogo mam: Michał Wołodyjowski, Krzysia Drohojowska, Basia Wołodyjowska;postacie/ketling.jpg;4
@@ -12,7 +12,7 @@ Rama;Kategoria;Nazwa;Pkt;Zdolnosc;Efekt;Foto;Nr
 1;Szabla;Husaria;0;Blokada;Najwyższy Fortel wroga nie punktuje;postacie/husaria.jpg;11
 1;Szabla;Kozacy zaporoscy;3;;;postacie/kozacy_zaporoscy.jpg;12
 2;Fortel;Jan Onufry Zagłoba;1;Sztuczka;Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch;postacie/jan_onufry_zagloba.jpg;13
-2;Fortel;Bogusław Radziwiłł;4;Słaby punkt;0 dla mnie, gdy wróg ma: Andrzej Kmicic;postacie/boguslaw_radziwill.jpg;14
+2;Fortel;Bogusław Radziwiłł;3;Blokada;Andrzej Kmicic u wroga nie punktuje;postacie/boguslaw_radziwill.jpg;14
 2;Fortel;Azja Tuhajbejowicz;3;;;postacie/azja_tuhajbejowicz.jpg;15
 2;Fortel;Basia Wołodyjowska;2;;;postacie/basia_wolodyjowska.jpg;16
 2;Fortel;Rzędzian;3;Sztuczka;Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych;postacie/rzedzian.jpg;17

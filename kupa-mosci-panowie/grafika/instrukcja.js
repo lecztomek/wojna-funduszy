@@ -8,7 +8,7 @@ const C = CB ? { g: '#000', l: '#777', t: '#fff', p: '#EEE' } : { g: '#7A2226', 
 const efekty = [
   ['Kombos: +2 za każdego, kogo mam', 'Premia za każdą pokazaną postać w <b>twojej</b> drużynie. Dwie postacie to +4.'],
   ['Polowanie: +4 gdy wróg ma kogoś z nich', 'Premia raz, gdy choć jedna z tych postaci leży u <b>wroga</b>.'],
-  ['Blokada: wróg nie punktuje', 'Najwyższa karta podanej cechy u wroga daje dziś 0 punktów.'],
+  ['Blokada: wróg nie punktuje', 'Najwyższa karta podanej cechy albo pokazana postać u wroga daje dziś 0 punktów.'],
   ['Słaby punkt: 0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
 ];
 const sztuczki = [
