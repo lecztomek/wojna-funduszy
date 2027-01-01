@@ -46,20 +46,20 @@ def paste_contain(dst: Image.Image, src: Image.Image, x0: int, y0: int, w: int, 
     dst.paste(src, (x, y))
 
 
-def draw_cut_lines(page: Image.Image, margin: int, gap: int, cell_w: int, cell_h: int):
+def draw_cut_lines(page: Image.Image, margin: int, gap: int, cell_w: int, cell_h: int, n: int = 3):
     # Rysuje cienkie linie TYLKO w "gapach" i na marginesie (żeby nie wchodziły na karty)
     d = ImageDraw.Draw(page)
     W, H = page.size
 
     # pionowe (między kolumnami)
-    for i in (1, 2):
+    for i in range(1, n):
         x_left = margin + i * cell_w + (i - 1) * gap
         # linia w środku gapa
         x = x_left + gap // 2
         d.line([(x, margin), (x, H - margin)], fill=(0, 0, 0), width=max(1, gap // 20))
 
     # poziome (między wierszami)
-    for i in (1, 2):
+    for i in range(1, n):
         y_top = margin + i * cell_h + (i - 1) * gap
         y = y_top + gap // 2
         d.line([(margin, y), (W - margin, y)], fill=(0, 0, 0), width=max(1, gap // 20))
@@ -85,6 +85,7 @@ def main():
                     help="Obróć rewersy o 180° (jeśli po druku są do góry nogami)")
     ap.add_argument("--back-mirror", action="store_true",
                     help="Odbij rewersy w poziomie (rzadko potrzebne)")
+    ap.add_argument("--per-page", type=int, choices=[4, 9], default=9, help="Kart na stronie: 9 (ok. 6x9 cm) albo 4 duże (ok. 9,4x14 cm)")
     ap.add_argument("--gray", action="store_true", help="Strony w skali szarości (lżejszy PDF do druku czarno-białego)")
     ap.add_argument("--back-dpi", type=int, default=200, help="DPI stron z rewersami (domyślnie 200, lżejszy PDF)")
     ap.add_argument("--cut-lines", action="store_true",
@@ -110,8 +111,8 @@ def main():
     margin = mm_to_px(args.margin_mm, dpi)
     gap = mm_to_px(args.gap_mm, dpi)
 
-    cols = rows = 3
-    per_page = 9
+    per_page = args.per_page
+    cols = rows = 3 if per_page == 9 else 2
 
     usable_w = page_w - 2 * margin - (cols - 1) * gap
     usable_h = page_h - 2 * margin - (rows - 1) * gap
@@ -140,7 +141,7 @@ def main():
             paste_contain(page, im, x0, y0, cell_w, cell_h)
 
         if args.cut_lines and gap > 0:
-            draw_cut_lines(page, margin, gap, cell_w, cell_h)
+            draw_cut_lines(page, margin, gap, cell_w, cell_h, cols)
 
         if back and args.back_dpi < dpi:
             page = page.resize((mm_to_px(A4_W_MM, args.back_dpi), mm_to_px(A4_H_MM, args.back_dpi)), Image.LANCZOS)
