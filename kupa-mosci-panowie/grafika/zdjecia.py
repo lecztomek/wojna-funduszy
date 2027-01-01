@@ -25,6 +25,7 @@ P = {
  'olenka_billewiczowna': (1101599, .5, .4, .64), 'ksiadz_kordecki': (1101576, .52, .62, .62), 'janusz_radziwill': (1101587, .5, .36, .64),
  'jan_kazimierz': (1101596, .5, .4, .64), 'jan_sobieski': (1136812, .32, .55, .88), 'krzysia_drohojowska': (1136829, .7, .5, 1), 'helena_kurcewiczowna': (490771, .5, .5, 1),
  'jeremi_wisniowiecki': (490814, .5, .36, .64), 'dwor_krolewski': (490775, .5, .5, 1), 'konfederaci': (1101568, .45, .5, 1),
+ 'horpyna': (490812, .5, .37, .643), 'islam_girej': (490825, .5, .36, .643),
 }
 W = {
  'potop_szwedzki': (1101560, .5, .5, 1), 'kapitulacja_pod_ujsciem': (1101574, .5, .5, 1), 'zdrada_w_kiejdanach': (1101580, .5, .5, 1),
@@ -51,8 +52,6 @@ for folder, M in (('postacie', P), ('wydarzenia', W)):
 
 # Google Arts & Culture: (adres, środek x, środek y, wysokość) w pikselach. Roch: kadr przysłany przez właściciela, trzeba go mieć lokalnie.
 INNE = {
- 'anusia_borzobohata': ('https://lh3.googleusercontent.com/ci/ACXH6ONzOgiKK86Urh6jd88AXzxj38Yh1zBnhNP2COxi9WoEdj1eVKQ0OgAoyFlAVxewXtOmGtF8sD4=w1400', 680, 480, 640),  # Anna Nehrebecka, zdjęcia próbne do „Potopu", fot. J. Troszczyński
- 'pawel_sapieha': ('https://lh3.googleusercontent.com/ci/ACXH6OMJzUwxVT0pDMCd2zIPKj87s3EYypmIepx0kYRJiNn3mhTvCDDK-oaHUlt5_4copqGnxrUF=w1400', 450, 480, 780),  # portret XVII w., dawniej uznawany za W. Gosiewskiego, wg Kałamajskiej-Saeed Jan Ferdynand Sapieha
  'stefan_czarniecki': ('https://lh3.googleusercontent.com/ci/ACXH6OORNyuNelgvfDwML1MXiF6m_PZ6G7kLI7d9YMx352JNyscjOcuWTNuCzWKO9zwtFEtQaQHF4g=w1600', 540, 475, 470),
  'karol_gustaw': ('https://fototeka.fn.org.pl/public/cache3/1-F-2480-1853-1500x.jpg', 690, 537, 1074),  # Leon Niemczyk
 }

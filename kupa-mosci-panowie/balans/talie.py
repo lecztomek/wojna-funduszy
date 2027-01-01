@@ -1,4 +1,4 @@
-"""Opis kart dla symulatora. STARA = zasady 6.6 (punkty 2-3), do porównań."""
+"""Opis kart dla symulatora. NOWA = talia w grze; PELNA i STARA (zasady 6.6) = wcześniejsze, do porównań."""
 
 STARA = [
     dict(n='Andrzej Kmicic', k='Szabla', p=3, m={'soj': [(['Oleńka Billewiczówna', 'Stary Kiemlicz'], 1, 0)]}),
@@ -41,7 +41,8 @@ STARA = [
 
 # m: soj = [(kto, ile, 1 = za każdego)], konf = [(kto u wroga, ile)], blok/sab/zakaz/wiez/elim = cele u wroga, ochr = kogo chroni,
 #    top = kategoria, w której najwyższa karta wroga nie punktuje, pada = nie punktuje, gdy wróg ma kogoś z listy, wyd = (wydarzenia, ile)
-NOWA = [
+# poprzednia talia (prawie każda karta z efektem, wiele z dwoma); po partii testowej uznana za przeładowaną
+PELNA = [
     # --- SZABLA
     dict(n='Andrzej Kmicic', k='Szabla', p=4, z='Słaby punkt', t='Nie punktuje, jeśli przeciwnik ma Kuklinowskiego, Karola Gustawa lub dowolnego Radziwiłła.', m=dict(pada=['Bogusław Radziwiłł', 'Janusz Radziwiłł', 'Kuklinowski', 'Karol Gustaw'])),
     dict(n='Jurko Bohun', k='Szabla', p=3, z='Uwięzienie', t='Przeciwnik nie może wymienić swojej najwyższej Szabli. +1 za Helenę.', m=dict(wieztop='Szabla', soj=[(['Helena Kurcewiczówna'], 1, 0)])),
@@ -82,3 +83,52 @@ NOWA = [
     dict(n='Jeremi Wiśniowiecki', k='Autorytet', p=1, z='Konfrontacja', t='+4, jeśli przeciwnik ma Chmielnickiego, Bohuna, Tuhaj-beja, Kozaków lub Tatarski zwiad.', m=dict(konf=[(['Bohdan Chmielnicki', 'Jurko Bohun', 'Kozacy zaporoscy', 'Tuhaj-bej', 'Tatarski zwiad'], 4)])),
     dict(n='Konfederaci', k='Autorytet', p=0, z='Bunt', t='Najwyższy Autorytet każdego przeciwnika nie punktuje. +2 za Czarnieckiego lub Sapiehę.', m=dict(top='Autorytet', soj=[(['Stefan Czarniecki', 'Paweł Sapieha'], 2, 0)])),
 ]
+
+# NOWA = talia w grze. Karta ma jeden efekt albo żaden, cztery zwykłe rodzaje efektów + osiem niepowtarzalnych
+# (Zagłoba zmiana, Rzędzian odz, Tatarzy zwiad, Czarniecki mob, Kordecki ochr, Sobieski za Szable, Bohun wieztop, Konfederaci sab).
+def _k(n, k, p, **m): return dict(n=n, k=k, p=p, m=m)
+def _za(v, *kto): return [(list(kto), v, 1)]   # +v za każdego, kogo mam
+def _gdy(v, *kto): return [(list(kto), v)]     # +v, gdy wróg ma kogoś z nich
+NOWA = [
+    _k('Andrzej Kmicic', 'Szabla', 4, pada=['Bogusław Radziwiłł', 'Janusz Radziwiłł']),
+    _k('Jurko Bohun', 'Szabla', 3, wieztop='Szabla'),
+    _k('Adam Nowowiejski', 'Szabla', 3),
+    _k('Kozacy zaporoscy', 'Szabla', 3),
+    _k('Jan Skrzetuski', 'Szabla', 2),
+    _k('Michał Wołodyjowski', 'Szabla', 2),
+    _k('Ketling', 'Szabla', 2, soj=_za(2, 'Michał Wołodyjowski', 'Krzysia Drohojowska', 'Basia Wołodyjowska')),
+    _k('Tuhaj-bej', 'Szabla', 2, soj=_za(2, 'Azja Tuhajbejowicz', 'Bohdan Chmielnicki', 'Tatarski zwiad')),
+    _k('Roch Kowalski', 'Szabla', 1, soj=_za(3, 'Jan Onufry Zagłoba', 'Michał Wołodyjowski', 'Basia Wołodyjowska')),
+    _k('Longinus Podbipięta', 'Szabla', 1, soj=_za(3, 'Jan Skrzetuski', 'Michał Wołodyjowski', 'Jan Onufry Zagłoba')),
+    _k('Stefan Czarniecki', 'Szabla', 2, mob=1),
+    _k('Husaria', 'Szabla', 0, top='Fortel'),
+    _k('Bogusław Radziwiłł', 'Fortel', 4, pada=['Andrzej Kmicic']),
+    _k('Azja Tuhajbejowicz', 'Fortel', 3),
+    _k('Stary Kiemlicz', 'Fortel', 3),
+    _k('Tatarski zwiad', 'Fortel', 2, zwiad=1),
+    _k('Rzędzian', 'Fortel', 3, odz=1),
+    _k('Basia Wołodyjowska', 'Fortel', 2),
+    _k('Kuklinowski', 'Fortel', 2, konf=_gdy(3, 'Andrzej Kmicic', 'Ksiądz Kordecki', 'Stary Kiemlicz')),
+    _k('Bohdan Chmielnicki', 'Fortel', 2, soj=_za(2, 'Jurko Bohun', 'Kozacy zaporoscy')),
+    _k('Generał Müller', 'Fortel', 1, top='Autorytet'),
+    _k('Szwedzki zwiad', 'Fortel', 1, konf=_gdy(4, 'Andrzej Kmicic', 'Jan Kazimierz', 'Michał Wołodyjowski', 'Ksiądz Kordecki')),
+    _k('Jan Onufry Zagłoba', 'Fortel', 1, zmiana=1),
+    _k('Horpyna', 'Fortel', 0, top='Szabla'),
+    _k('Karol Gustaw', 'Autorytet', 4, pada=['Stefan Czarniecki']),
+    _k('Jan Sobieski', 'Autorytet', 2, soj=[('Szabla', 1, 1)]),
+    _k('Janusz Radziwiłł', 'Autorytet', 3),
+    _k('Jan Kazimierz', 'Autorytet', 3),
+    _k('Dwór królewski', 'Autorytet', 3),
+    _k('Oleńka Billewiczówna', 'Autorytet', 2, soj=_za(2, 'Andrzej Kmicic', 'Stary Kiemlicz', 'Jan Kazimierz')),
+    _k('Islam Girej', 'Autorytet', 2, soj=_za(2, 'Bohdan Chmielnicki', 'Tuhaj-bej', 'Tatarski zwiad')),
+    _k('Krzysia Drohojowska', 'Autorytet', 2, soj=_za(2, 'Ketling', 'Basia Wołodyjowska', 'Michał Wołodyjowski')),
+    _k('Ksiądz Kordecki', 'Autorytet', 2, ochr='Autorytet'),
+    _k('Helena Kurcewiczówna', 'Autorytet', 1, soj=_za(3, 'Jan Skrzetuski', 'Jan Onufry Zagłoba', 'Rzędzian')),
+    _k('Jeremi Wiśniowiecki', 'Autorytet', 1, konf=_gdy(4, 'Bohdan Chmielnicki', 'Jurko Bohun', 'Tuhaj-bej', 'Islam Girej')),
+    _k('Konfederaci', 'Autorytet', 2, sab='Autorytet'),
+]
+# karty bez efektu: cytat w panelu na dole, żeby wszystkie karty wyglądały tak samo; | = nowa linia
+# Wszystkie dosłownie z Trylogii (tekst: Wolne Lektury). Mówi je postać z karty; u Dworu kanclerz, u Kiemlicza pyta syn Kosma.
+PRZYDOMEK = {'Adam Nowowiejski': '„Pociągnę i ja|z panem pułkownikiem”', 'Kozacy zaporoscy': '„Na pohybel!”', 'Jan Skrzetuski': '„Na żołnierskim my chlebie,|nie na dworskim chowani”', 'Michał Wołodyjowski': '„Nic to!”',
+             'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Nie jestem eks-królowi|przyjacielem”',
+             'Jan Kazimierz': '„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”', 'Dwór królewski': '„Uszom się nie chce|wierzyć!”'}

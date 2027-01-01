@@ -1,37 +1,37 @@
 Rama;Kategoria;Nazwa;Pkt;Zdolnosc;Efekt;Foto;Nr
-1;Szabla;Andrzej Kmicic;4;Słaby punkt;Nie punktuje, jeśli przeciwnik ma Kuklinowskiego, Karola Gustawa lub dowolnego Radziwiłła.;postacie/andrzej_kmicic.jpg;1
-1;Szabla;Michał Wołodyjowski;2;Sojusz;+1 za każdego z nich: Basia, Ketling, Zagłoba.;postacie/michal_wolodyjowski.jpg;2
-1;Szabla;Roch Kowalski;1;Sojusz;+3 za każdego z nich: Zagłoba, Wołodyjowski, Kmicic, Oleńka.;postacie/roch_kowalski.jpg;3
-1;Szabla;Ketling;2;Sojusz;+2 za każdego z nich: Wołodyjowski, Krzysia, Basia.;postacie/ketling.jpg;4
-1;Szabla;Jan Skrzetuski;2;Blokada punktacji;Bohun u przeciwnika nie punktuje.;postacie/jan_skrzetuski.jpg;5
-1;Szabla;Adam Nowowiejski;3;Eliminacja;Po wystawieniu usuwa Azję, Tuhaj-beja lub Tatarski zwiad ze stołu przeciwnika. +1 za Basię.;postacie/adam_nowowiejski.jpg;6
-1;Szabla;Longinus Podbipięta;1;Sojusz;+3 za każdego z nich: Skrzetuski, Wołodyjowski, Zagłoba, Helena.;postacie/longinus_podbipieta.jpg;7
-1;Szabla;Jurko Bohun;3;Uwięzienie;Przeciwnik nie może wymienić swojej najwyższej Szabli. +1 za Helenę.;postacie/jurko_bohun.jpg;8
-1;Szabla;Stefan Czarniecki;1;Mobilizacja;Co rundę możesz wykonać dodatkową jawną wymianę. +2 za Sapiehę lub Jana Kazimierza.;postacie/stefan_czarniecki.jpg;9
-1;Szabla;Tuhaj-bej;2;Sojusz;+2 za każdego z nich: Azja, Chmielnicki, Tatarski zwiad.;postacie/tuhaj_bej.jpg;10
-1;Szabla;Husaria;0;Szarża;Najwyższy Fortel każdego przeciwnika nie punktuje. +1 za Czarnieckiego lub Sobieskiego.;postacie/husaria.jpg;11
-1;Szabla;Kozacy zaporoscy;3;Sojusz;+1 za każdego z nich: Chmielnicki, Bohun.;postacie/kozacy_zaporoscy.jpg;12
-2;Fortel;Jan Onufry Zagłoba;1;Zmiana wydarzenia;Raz na partię dobierz drugie wydarzenie i wybierz jedno. +1 za każdego: Skrzetuski, Wołodyjowski, Roch.;postacie/jan_onufry_zagloba.jpg;13
-2;Fortel;Bogusław Radziwiłł;4;Słaby punkt;Nie punktuje, jeśli przeciwnik ma Kmicica.;postacie/boguslaw_radziwill.jpg;14
-2;Fortel;Azja Tuhajbejowicz;3;Eliminacja;Po wystawieniu usuwa Wołodyjowskiego lub Basię ze stołu przeciwnika.;postacie/azja_tuhajbejowicz.jpg;15
-2;Fortel;Basia Wołodyjowska;2;Ochrona;Twoi Wołodyjowski, Ketling i Nowowiejski są odporni na efekty kart przeciwnika.;postacie/basia_wolodyjowska.jpg;16
-2;Fortel;Rzędzian;2;Odzysk;Po wystawieniu wymień kartę z ręki na dowolną ze stosu odrzuconych. +2 za Skrzetuskiego lub Helenę.;postacie/rzedzian.jpg;17
-2;Fortel;Kuklinowski;2;Sabotaż;Szable przeciwników nie otrzymują premii.;postacie/kuklinowski.jpg;18
-2;Fortel;Stary Kiemlicz;3;Sojusz;+1 za Kmicica lub Oleńkę.;postacie/stary_kiemlicz.jpg;19
-2;Fortel;Anusia Borzobohata;0;Urok;Najwyższa Szabla każdego przeciwnika nie punktuje. +2 za Wiśniowieckiego lub Czarnieckiego.;postacie/anusia_borzobohata.jpg;20
-2;Fortel;Generał Müller;1;Blokada punktacji;Najwyższy Autorytet każdego przeciwnika nie punktuje.;postacie/general_muller.jpg;21
-2;Fortel;Bohdan Chmielnicki;2;Sojusz;+2 za każdego z nich: Bohun, Tuhaj-bej, Kozacy.;postacie/bohdan_chmielnicki.jpg;22
-2;Fortel;Tatarski zwiad;3;Zwiad;Na początku rundy podejrzyj następne wydarzenie.;postacie/tatarski_zwiad.jpg;23
-2;Fortel;Szwedzki zwiad;1;Konfrontacja;+4, jeśli przeciwnik ma Kmicica, Czarnieckiego, Kordeckiego lub Wołodyjowskiego.;postacie/szwedzki_zwiad.jpg;24
-3;Autorytet;Oleńka Billewiczówna;2;Ochrona;+2 za Kmicica. Twój Kmicic jest odporny na efekty kart przeciwnika.;postacie/olenka_billewiczowna.jpg;25
-3;Autorytet;Ksiądz Kordecki;1;Premia wydarzenia;+3 podczas każdej Obrony. Twoje Autorytety są odporne na efekty kart przeciwnika.;postacie/ksiadz_kordecki.jpg;26
-3;Autorytet;Janusz Radziwiłł;3;Eliminacja;Po wystawieniu usuwa Kmicica, Wołodyjowskiego lub Sapiehę ze stołu przeciwnika.;postacie/janusz_radziwill.jpg;27
-3;Autorytet;Karol Gustaw;4;Słaby punkt;Nie punktuje, jeśli przeciwnik ma Czarnieckiego.;postacie/karol_gustaw.jpg;28
-3;Autorytet;Jan Kazimierz;3;Zakaz wystawienia;Przeciwnicy nie mogą wystawić Janusza Radziwiłła.;postacie/jan_kazimierz.jpg;29
-3;Autorytet;Jan Sobieski;3;Sojusz;+1 za Wołodyjowskiego lub Husarię.;postacie/jan_sobieski.jpg;30
-3;Autorytet;Paweł Sapieha;2;Sojusz;+2 za każdego z nich: Czarniecki, Jan Kazimierz.;postacie/pawel_sapieha.jpg;31
-3;Autorytet;Krzysia Drohojowska;2;Sojusz;+2 za każdego z nich: Ketling, Basia, Wołodyjowski.;postacie/krzysia_drohojowska.jpg;32
-3;Autorytet;Helena Kurcewiczówna;1;Sojusz;+3 za każdego z nich: Skrzetuski, Zagłoba, Rzędzian.;postacie/helena_kurcewiczowna.jpg;33
-3;Autorytet;Jeremi Wiśniowiecki;1;Konfrontacja;+4, jeśli przeciwnik ma Chmielnickiego, Bohuna, Tuhaj-beja, Kozaków lub Tatarski zwiad.;postacie/jeremi_wisniowiecki.jpg;34
-3;Autorytet;Dwór królewski;2;Odzysk;Po wystawieniu wymień kartę z ręki na dowolną ze stosu odrzuconych. +2 za Sobieskiego lub Sapiehę.;postacie/dwor_krolewski.jpg;35
-3;Autorytet;Konfederaci;0;Bunt;Najwyższy Autorytet każdego przeciwnika nie punktuje. +2 za Czarnieckiego lub Sapiehę.;postacie/konfederaci.jpg;36
+1;Szabla;Andrzej Kmicic;4;Słaby punkt;0 dla mnie, gdy wróg ma: Bogusław Radziwiłł, Janusz Radziwiłł;postacie/andrzej_kmicic.jpg;1
+1;Szabla;Michał Wołodyjowski;2;;;postacie/michal_wolodyjowski.jpg;2
+1;Szabla;Roch Kowalski;1;Kombos;+3 za każdego, kogo mam: Jan Onufry Zagłoba, Michał Wołodyjowski, Basia Wołodyjowska;postacie/roch_kowalski.jpg;3
+1;Szabla;Ketling;2;Kombos;+2 za każdego, kogo mam: Michał Wołodyjowski, Krzysia Drohojowska, Basia Wołodyjowska;postacie/ketling.jpg;4
+1;Szabla;Jan Skrzetuski;2;;;postacie/jan_skrzetuski.jpg;5
+1;Szabla;Adam Nowowiejski;3;;;postacie/adam_nowowiejski.jpg;6
+1;Szabla;Longinus Podbipięta;1;Kombos;+3 za każdego, kogo mam: Jan Skrzetuski, Michał Wołodyjowski, Jan Onufry Zagłoba;postacie/longinus_podbipieta.jpg;7
+1;Szabla;Jurko Bohun;3;Sztuczka;Wróg nie może wymienić najwyższej Szabli;postacie/jurko_bohun.jpg;8
+1;Szabla;Stefan Czarniecki;2;Sztuczka;Co rundę mogę zrobić dodatkową wymianę;postacie/stefan_czarniecki.jpg;9
+1;Szabla;Tuhaj-bej;2;Kombos;+2 za każdego, kogo mam: Azja Tuhajbejowicz, Bohdan Chmielnicki, Tatarski zwiad;postacie/tuhaj_bej.jpg;10
+1;Szabla;Husaria;0;Blokada;Najwyższy Fortel wroga nie punktuje;postacie/husaria.jpg;11
+1;Szabla;Kozacy zaporoscy;3;;;postacie/kozacy_zaporoscy.jpg;12
+2;Fortel;Jan Onufry Zagłoba;1;Sztuczka;Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch;postacie/jan_onufry_zagloba.jpg;13
+2;Fortel;Bogusław Radziwiłł;4;Słaby punkt;0 dla mnie, gdy wróg ma: Andrzej Kmicic;postacie/boguslaw_radziwill.jpg;14
+2;Fortel;Azja Tuhajbejowicz;3;;;postacie/azja_tuhajbejowicz.jpg;15
+2;Fortel;Basia Wołodyjowska;2;;;postacie/basia_wolodyjowska.jpg;16
+2;Fortel;Rzędzian;3;Sztuczka;Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych;postacie/rzedzian.jpg;17
+2;Fortel;Kuklinowski;2;Polowanie;+3, gdy wróg ma kogoś z nich: Andrzej Kmicic, Ksiądz Kordecki, Stary Kiemlicz;postacie/kuklinowski.jpg;18
+2;Fortel;Stary Kiemlicz;3;;;postacie/stary_kiemlicz.jpg;19
+2;Fortel;Horpyna;0;Blokada;Najwyższa Szabla wroga nie punktuje;postacie/horpyna.jpg;20
+2;Fortel;Generał Müller;1;Blokada;Najwyższy Autorytet wroga nie punktuje;postacie/general_muller.jpg;21
+2;Fortel;Bohdan Chmielnicki;2;Kombos;+2 za każdego, kogo mam: Jurko Bohun, Kozacy zaporoscy;postacie/bohdan_chmielnicki.jpg;22
+2;Fortel;Tatarski zwiad;2;Sztuczka;Na początku rundy podglądam następne wydarzenie;postacie/tatarski_zwiad.jpg;23
+2;Fortel;Szwedzki zwiad;1;Polowanie;+4, gdy wróg ma kogoś z nich: Andrzej Kmicic, Jan Kazimierz, Michał Wołodyjowski, Ksiądz Kordecki;postacie/szwedzki_zwiad.jpg;24
+3;Autorytet;Oleńka Billewiczówna;2;Kombos;+2 za każdego, kogo mam: Andrzej Kmicic, Stary Kiemlicz, Jan Kazimierz;postacie/olenka_billewiczowna.jpg;25
+3;Autorytet;Ksiądz Kordecki;2;Sztuczka;Wróg nie szkodzi moim Autorytetom;postacie/ksiadz_kordecki.jpg;26
+3;Autorytet;Janusz Radziwiłł;3;;;postacie/janusz_radziwill.jpg;27
+3;Autorytet;Karol Gustaw;4;Słaby punkt;0 dla mnie, gdy wróg ma: Stefan Czarniecki;postacie/karol_gustaw.jpg;28
+3;Autorytet;Jan Kazimierz;3;;;postacie/jan_kazimierz.jpg;29
+3;Autorytet;Jan Sobieski;2;Sztuczka;+1 za każdą moją kartę: Szabla;postacie/jan_sobieski.jpg;30
+3;Autorytet;Islam Girej;2;Kombos;+2 za każdego, kogo mam: Bohdan Chmielnicki, Tuhaj-bej, Tatarski zwiad;postacie/islam_girej.jpg;31
+3;Autorytet;Krzysia Drohojowska;2;Kombos;+2 za każdego, kogo mam: Ketling, Basia Wołodyjowska, Michał Wołodyjowski;postacie/krzysia_drohojowska.jpg;32
+3;Autorytet;Helena Kurcewiczówna;1;Kombos;+3 za każdego, kogo mam: Jan Skrzetuski, Jan Onufry Zagłoba, Rzędzian;postacie/helena_kurcewiczowna.jpg;33
+3;Autorytet;Jeremi Wiśniowiecki;1;Polowanie;+4, gdy wróg ma kogoś z nich: Bohdan Chmielnicki, Jurko Bohun, Tuhaj-bej, Islam Girej;postacie/jeremi_wisniowiecki.jpg;34
+3;Autorytet;Dwór królewski;3;;;postacie/dwor_krolewski.jpg;35
+3;Autorytet;Konfederaci;2;Sztuczka;Autorytety wroga nie dostają premii;postacie/konfederaci.jpg;36

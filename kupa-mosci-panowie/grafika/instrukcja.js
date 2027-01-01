@@ -6,20 +6,20 @@ const f = (n, p) => `@font-face{font-family:${n};src:url(data:font/ttf;base64,${
 const znak = n => `<img src="data:image/png;base64,${b64(path.join(A, `znak_${n}.png`))}">`;
 const C = CB ? { g: '#000', l: '#777', t: '#fff', p: '#EEE' } : { g: '#7A2226', l: '#B98A3A', t: '#FFFDF7', p: '#F6EACB' };
 const efekty = [
-  [CB ? 'Biały pasek' : 'Kolorowy pasek', 'Dotyczy <b>twojej</b> drużyny.'],
-  ['Czarny pasek', 'Dotyczy <b>wroga</b>, czyli drużyny każdego przeciwnika.'],
-  ['+2 za każdego, kogo mam', 'Premia za każdą pokazaną postać w twojej drużynie. Dwie postacie to +4.'],
-  ['+2 gdy mam choć jednego', 'Premia tylko raz, nawet gdy masz obie postacie.'],
-  ['+4 gdy wróg ma kogoś z nich', 'Premia raz, gdy choć jedna z tych postaci leży u wroga.'],
-  ['+3 w tych wydarzeniach', 'Premia tylko wtedy, gdy trwa jedno z podanych wydarzeń.'],
-  ['0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
-  ['Wróg: nie punktuje', 'Pokazana postać albo najwyższa karta danej cechy daje wrogowi 0 punktów.'],
-  ['Wróg: bez premii', 'Karty tej cechy u wroga dają tylko liczbę ze znaku.'],
-  ['Wróg: spada ze stołu', 'Po wystawieniu usuń wszystkie pokazane postacie, które były już odkryte.'],
-  ['Wróg: nie może…', '<b>wystawić</b>: nie zagra tej karty. <b>wymienić</b>: ta karta zostaje na stole.'],
-  ['Wróg im nie szkodzi', 'Karty wroga nie działają na te postacie: nie tracą punktów ani premii i nie spadają.'],
-  ['Raz, po wystawieniu', 'Gdy kładziesz kartę na stole, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
-  ['Na początku rundy, co rundę, raz na partię', 'Działa, jeśli karta leżała na stole już na początku rundy. Dodatkową wymianę robisz przed zwykłą. Po użyciu Zagłoby połóż na nim żeton „Zużyte”.'],
+  ['Kombos: +2 za każdego, kogo mam', 'Premia za każdą pokazaną postać w <b>twojej</b> drużynie. Dwie postacie to +4.'],
+  ['Polowanie: +4 gdy wróg ma kogoś z nich', 'Premia raz, gdy choć jedna z tych postaci leży u <b>wroga</b>.'],
+  ['Blokada: wróg nie punktuje', 'Najwyższa karta podanej cechy u wroga daje dziś 0 punktów.'],
+  ['Słaby punkt: 0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
+];
+const sztuczki = [
+  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię dobierz drugie wydarzenie i wybierz jedno z dwóch. Drugie odrzuć. Połóż na Zagłobie żeton „Zużyte”.'],
+  ['Rzędzian', 'Gdy go wystawiasz, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
+  ['Tatarski zwiad', 'Jeśli leży na stole na początku rundy, podejrzyj następne wydarzenie i odłóż je z powrotem.'],
+  ['Stefan Czarniecki', 'Jeśli leży na stole na początku rundy, możesz zrobić dodatkową, jawną wymianę przed innymi ruchami.'],
+  ['Ksiądz Kordecki', 'Na twoje Autorytety, także na niego, nie działa blokada, słaby punkt ani utrata premii.'],
+  ['Jan Sobieski', 'Premia +1 za każdą Szablę w twojej drużynie, także wtedy, gdy Szable dziś nie punktują.'],
+  ['Jurko Bohun', 'Wróg nie może zdjąć ze stołu swojej najwyższej Szabli. Inne karty wymienia normalnie.'],
+  ['Konfederaci', 'Autorytety wroga dają tylko liczbę ze znaku, bez premii.'],
 ];
 const styl = `<style>${f('GG', 'GrenzeGotisch-SemiBold.ttf')}${f('AL', 'Alegreya-SemiBold.ttf')}${f('CZ', 'Cinzel-ExtraBold.ttf')}
 @page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font:11pt/1.28 AL;color:#111}
@@ -33,29 +33,30 @@ li{margin:0 0 1mm 5mm}table{border-collapse:collapse;width:100%}td,th{border:.25
 const html = styl + `<div class="s"><div><h1>Kupą, mości panowie!</h1><p>Karciana gra taktyczna dla 2–3 osób na motywach Trylogii Henryka Sienkiewicza</p></div>
 <div class="k"><div><h2>O co chodzi</h2><p>Zbierasz drużynę postaci. W każdej rundzie wydarzenie mówi, które cechy punktują. Wygrywasz rundę, gdy twoja drużyna ma najwięcej punktów. Drużyna <b>zostaje na stole</b> przez całą partię, więc budujesz ją z rundy na rundę.</p></div>
 <div><h2>Trzy cechy</h2><div class="z">${znak('szabla')}${znak('fortel')}${znak('autorytet')}</div>${CB ? '<p style="text-align:center;font-size:10pt">Pasek karty: czarny, biały, szary</p>' : ''}</div></div>
-<div class="k"><div><h2>Karta postaci</h2><ul><li><b>Znak z liczbą</b>: cecha i punkty (0–4).</li><li><b>Pasek z boku</b>: cecha i nazwa, widać je w ręce.</li><li><b>Efekt na dole</b>: hasło i portrety postaci, których dotyczy. Działa, dopóki karta leży na stole. Im mniej punktów, tym zwykle mocniejszy efekt.</li></ul></div>
+<div class="k"><div><h2>Karta postaci</h2><ul><li><b>Znak z liczbą</b>: cecha i punkty (0–4).</li><li><b>Pasek z boku</b>: cecha i nazwa, widać je w ręce.</li><li><b>Efekt na dole</b>: najwyżej jeden, hasło i portrety. Działa, dopóki karta leży na stole.</li><li><b>Cytat na dole</b>: karta bez efektu. Może za to dawać premie innym.</li></ul></div>
 <div><h2>Przygotowanie</h2><ol><li>Potasuj osobno postacie i wydarzenia.</li><li>Rozdaj karty postaci według tabeli.</li><li>Połóż tor rund, żeton „Runda” na polu 1. Weźcie swoje żetony.</li><li>Wylosujcie, kto zaczyna: dostaje żeton „Zaczyna”.</li></ol></div></div>
 <table><tr><th></th><th class="n">Karty na start</th><th class="n">Po rundzie dobierz do</th><th class="n">Liczba rund</th></tr><tr><td>2 graczy</td><td class="n">8</td><td class="n">7</td><td class="n">5</td></tr><tr><td>3 graczy</td><td class="n">7</td><td class="n">6</td><td class="n">6</td></tr></table>
 <div><h2>Przebieg rundy</h2><ol><li><b>Wydarzenie.</b> Odkryj jedną kartę wydarzenia. Jej znaki pokazują, które cechy punktują w tej rundzie.</li><li><b>Ruchy.</b> Ruszacie się po kolei od gracza z żetonem „Zaczyna”, według tabeli niżej.</li><li><b>Punkty.</b> Każdy sumuje swoją drużynę. Zwycięzca kładzie żeton na polu rundy. Przy remisie nikt nie punktuje: połóżcie żeton „Remis”.</li><li><b>Koniec rundy.</b> Dobierzcie karty do limitu. Przesuńcie „Rundę” na następne pole, a „Zaczyna” przekażcie w lewo.</li></ol></div>
 <table><tr><th class="n">Runda</th><th class="n">Drużyna</th><th>Co robisz</th></tr>
-<tr><td class="n">1</td><td class="n">3 karty</td><td>Po kolei wystawcie <b>dwie karty odkryte</b>. Trzecią każdy kładzie zakrytą i odsłaniacie je <b>jednocześnie</b>.</td></tr>
+<tr><td class="n">1</td><td class="n">3 karty</td><td>Po kolei każdy wystawia <b>dwie karty odkryte</b>. Trzecią każdy kładzie zakrytą i odsłaniacie je <b>jednocześnie</b>.</td></tr>
 <tr><td class="n">2 i 3</td><td class="n">4, potem 5</td><td>Po kolei każdy może <b>jawnie wymienić</b> jedną postać. Potem wszyscy dokładają nową kartę zakrytą i odsłaniacie je <b>jednocześnie</b>.</td></tr>
 <tr><td class="n">od 4</td><td class="n">5 kart</td><td>Każdy może <b>wymienić jedną</b> postać. Wybierzcie w tajemnicy i odsłońcie <b>jednocześnie</b>.</td></tr></table>
-<div class="k"><p><b>Wymiana:</b> zdejmij postać ze stołu na stos odrzuconych i połóż w jej miejsce kartę z ręki.</p><p><b>Puste miejsce</b> po eliminacji uzupełniasz dodatkową kartą z ręki w następnej rundzie, już po wymianach.</p></div>
+<p><b>Wymiana:</b> zdejmij postać ze stołu na stos odrzuconych i połóż w jej miejsce kartę z ręki.</p>
 <div class="r"><h2 style="border:0;margin:0">Zwycięstwo</h2><p>Wygrana runda to <b>1 punkt</b>, a wygrany finał to <b>3 punkty</b>. Po ostatniej rundzie wygrywa gracz z największą liczbą punktów. Przy remisie wygrywa ten z remisujących, kto miał w finale mocniejszą drużynę. Jeśli nadal jest remis, dzielicie się zwycięstwem.</p></div></div>
 <div class="s"><div><h2>Liczenie punktów</h2><ol><li>Liczą się tylko karty z cechą, którą pokazuje wydarzenie.</li><li>Pomiń karty, które przez efekt nie punktują.</li><li>Dodaj punkty ze znaków oraz premie z efektów.</li></ol></div>
 <div class="r"><p><b>Ważne:</b> karta, która nie punktuje, <b>nadal działa</b>. Jej efekt jest czynny i liczy się jako sojusznik, także gdy jest zablokowana albo jej cecha nie punktuje.</p></div>
-<div><h2>Jak czytać efekty</h2><div class="e">${efekty.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
-<div class="k"><div><h2>Najczęstsze pytania</h2><ul><li><b>Najwyższa karta</b> ma największą liczbę w znaku, bez premii. Chronione pomiń. Przy remisie wybiera właściciel efektu.</li><li><b>Przy 3 graczach</b> „przeciwnik” to każdy z pozostałych. Efekt działa na obu.</li><li><b>Zabrakło kart?</b> Przetasuj odrzucone.</li><li><b>Odsłoniliście karty jednocześnie?</b> Karta odsłonięta w tej samej chwili nie spada ze stołu.</li></ul></div>
-<div><h2>Przykład</h2><p style="margin-bottom:1.2mm">Obrona Jasnej Góry: Szabla i Autorytet. Przeciwnik ma Anusię, Müllera, Karola Gustawa, Husarię i Kozaków.</p>
-<table style="font-size:10.2pt;line-height:1.16"><tr><td>Kmicic: Oleńka chroni go przed Karolem i Anusią</td><td class="n">4</td></tr><tr><td>Wołodyjowski: chroni go Basia, +1 za nią</td><td class="n">2+1</td></tr><tr><td>Sapieha</td><td class="n">2</td></tr><tr><td>Oleńka: blokuje ją Müller (remis z Sapiehą, wybrał przeciwnik)</td><td class="n">0</td></tr><tr><td>Basia: Fortel dziś nie punktuje</td><td class="n">0</td></tr><tr><td><b>Ty 9, przeciwnik 7</b> (Karol 4, Kozacy 3)</td><td class="n"><b>9 : 7</b></td></tr></table></div></div></div>`;
+<div><h2>Cztery zwykłe efekty</h2><div class="e">${efekty.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
+<div><h2>Osiem wyjątkowych sztuczek</h2><div class="e">${sztuczki.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
+<div class="k"><div><h2>Najczęstsze pytania</h2><ul><li><b>Najwyższa karta</b> ma największą liczbę w znaku, bez premii. Karty chronione przez Kordeckiego pomiń. Przy remisie wybiera właściciel efektu.</li><li><b>Przy 3 graczach</b> „wróg” to każdy z pozostałych. Blokada działa na obu, a polowanie daje premię raz.</li><li><b>Wymieniam czy dokładam?</b> W rundach 2 i 3 jedno i drugie: najpierw wymiana, jeśli chcesz, potem nowa karta, którą dokłada każdy. Od rundy 4 już tylko wymiana.</li><li><b>Masz na stole za mało kart?</b> Dołóż brakujące razem z innymi, gdy wszyscy kładą zakryte. To nie jest wymiana.</li><li><b>Skończył się stos?</b> Przetasuj odrzucone.</li></ul></div>
+<div><h2>Przykład</h2><p style="margin-bottom:1.2mm">Obrona Jasnej Góry: Szabla i Autorytet. Wróg ma Janusza Radziwiłła, Kozaków, Krzysię, Müllera i Azję.</p>
+<table style="font-size:10.2pt;line-height:1.16"><tr><td>Roch: +3 za Wołodyjowskiego i +3 za Basię</td><td class="n">1+6</td></tr><tr><td>Wołodyjowski</td><td class="n">2</td></tr><tr><td>Kmicic: wróg ma Janusza Radziwiłła</td><td class="n">0</td></tr><tr><td>Oleńka: blokuje ją Müller</td><td class="n">0</td></tr><tr><td>Basia: Fortel dziś nie punktuje, ale pomaga Rochowi</td><td class="n">0</td></tr><tr><td><b>Ty 9, wróg 8</b> (Janusz 3, Kozacy 3, Krzysia 2)</td><td class="n"><b>9 : 8</b></td></tr></table></div></div></div>`;
 // ściąga: 1/3 kartki A4 dla każdego gracza
 const sciaga = `<div class="c"><div class="g"><h1>Ściąga gracza</h1><div class="z">${znak('szabla')}${znak('fortel')}${znak('autorytet')}</div></div><div class="kk"><div>
 <h3>Runda</h3><p>1. Odkryj wydarzenie. 2. Ruchy. 3. Liczcie punkty. 4. Dobierz karty do <b>7</b> (2 graczy) lub <b>6</b> (3 graczy).</p>
 <h3>Ruchy w rundzie nr</h3><table><tr><td class="n">1</td><td>Dwie odkryte, trzecia jednocześnie</td></tr><tr><td class="n">2 i 3</td><td>Jawna wymiana, jeśli chcesz. Potem nowa karta jednocześnie</td></tr><tr><td class="n">od 4</td><td>Wymiana jednocześnie, jeśli chcesz</td></tr></table>
 <h3>Zwycięstwo</h3><p>Runda: <b>1 punkt</b>. Finał: <b>3 punkty</b>. Remis rundy: nikt.</p></div><div>
 <h3>Punkty w rundzie</h3><p>Liczą się tylko cechy z wydarzenia: liczba w znaku + premie. Karta, która nie punktuje, <b>nadal działa</b> i liczy się jako sojusznik.</p>
-<h3>Pamiętaj</h3><ul><li><b>Najwyższa karta:</b> największa liczba w znaku, bez premii.</li><li><b>${CB ? 'Biały' : 'Kolorowy'} pasek:</b> moja drużyna. <b>Czarny pasek:</b> wróg.</li><li><b>„Za każdego”</b>: premia za każdą postać. <b>„Choć jednego”</b>: premia raz.</li><li><b>„Wróg mu nie szkodzi”</b>: karty wroga na niego nie działają.</li><li><b>„Spada ze stołu”</b> dotyczy tylko kart odkrytych wcześniej. Puste miejsce uzupełniasz w następnej rundzie.</li></ul></div></div></div>`;
+<h3>Pamiętaj</h3><ul><li><b>Najwyższa karta:</b> największa liczba w znaku, bez premii.</li><li><b>${CB ? 'Biały' : 'Kolorowy'} pasek:</b> patrzę na moją drużynę.</li><li><b>Czarny pasek:</b> patrzę na wroga.</li><li><b>„Za każdego”</b>: premia za każdą postać.</li><li><b>„Ma kogoś z nich”</b>: premia tylko raz.</li><li><b>Karta bez efektu</b> może dawać premie innym.</li></ul></div></div></div>`;
 const sciagi = styl + `<style>.a{height:296.5mm;padding:6mm 8mm;display:grid;grid-template-rows:repeat(3,1fr);gap:4mm}.c{border:.5mm solid ${C.g};border-radius:3mm;padding:3mm 5mm;font-size:10.5pt;line-height:1.2;overflow:hidden}
 .g{display:flex;justify-content:space-between;align-items:center;border-bottom:.5mm solid ${C.l};padding-bottom:1mm}.g h1{font-size:23pt}.g .z{gap:5mm}.c .z img{height:13mm}.kk{display:grid;grid-template-columns:1fr 1.12fr;gap:6mm}h3{font:14pt/1 GG;color:${C.g};margin:2mm 0 .8mm}.c td{padding:.7mm 1.6mm}.c li{margin-bottom:.5mm}</style><div class="a">${sciaga.repeat(3)}</div>`;
 (async () => {

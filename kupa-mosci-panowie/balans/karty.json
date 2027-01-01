@@ -7,30 +7,18 @@
 "m": {
 "pada": [
 "Bogusław Radziwiłł",
-"Janusz Radziwiłł",
-"Kuklinowski",
-"Karol Gustaw"
+"Janusz Radziwiłł"
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 2,
 "n": "Michał Wołodyjowski",
 "k": "Szabla",
 "foto": "postacie/michal_wolodyjowski.jpg",
-"m": {
-"soj": [
-[
-[
-"Basia Wołodyjowska",
-"Ketling",
-"Jan Onufry Zagłoba"
-],
-1,
-1
-]
-]
-}
+"m": {},
+"d": "„Nic to!”"
 },
 {
 "nr": 3,
@@ -43,14 +31,14 @@
 [
 "Jan Onufry Zagłoba",
 "Michał Wołodyjowski",
-"Andrzej Kmicic",
-"Oleńka Billewiczówna"
+"Basia Wołodyjowska"
 ],
 3,
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 4,
@@ -69,40 +57,24 @@
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 5,
 "n": "Jan Skrzetuski",
 "k": "Szabla",
 "foto": "postacie/jan_skrzetuski.jpg",
-"m": {
-"blok": [
-"Jurko Bohun"
-]
-}
+"m": {},
+"d": "„Na żołnierskim my chlebie,|nie na dworskim chowani”"
 },
 {
 "nr": 6,
 "n": "Adam Nowowiejski",
 "k": "Szabla",
 "foto": "postacie/adam_nowowiejski.jpg",
-"m": {
-"elim": [
-"Azja Tuhajbejowicz",
-"Tuhaj-bej",
-"Tatarski zwiad"
-],
-"soj": [
-[
-[
-"Basia Wołodyjowska"
-],
-1,
-0
-]
-]
-}
+"m": {},
+"d": "„Pociągnę i ja|z panem pułkownikiem”"
 },
 {
 "nr": 7,
@@ -115,14 +87,14 @@
 [
 "Jan Skrzetuski",
 "Michał Wołodyjowski",
-"Jan Onufry Zagłoba",
-"Helena Kurcewiczówna"
+"Jan Onufry Zagłoba"
 ],
 3,
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 8,
@@ -130,17 +102,9 @@
 "k": "Szabla",
 "foto": "postacie/jurko_bohun.jpg",
 "m": {
-"wieztop": "Szabla",
-"soj": [
-[
-[
-"Helena Kurcewiczówna"
-],
-1,
-0
-]
-]
-}
+"wieztop": "Szabla"
+},
+"d": ""
 },
 {
 "nr": 9,
@@ -148,18 +112,9 @@
 "k": "Szabla",
 "foto": "postacie/stefan_czarniecki.jpg",
 "m": {
-"mob": 1,
-"soj": [
-[
-[
-"Paweł Sapieha",
-"Jan Kazimierz"
-],
-2,
-0
-]
-]
-}
+"mob": 1
+},
+"d": ""
 },
 {
 "nr": 10,
@@ -178,7 +133,8 @@
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 11,
@@ -186,36 +142,17 @@
 "k": "Szabla",
 "foto": "postacie/husaria.jpg",
 "m": {
-"top": "Fortel",
-"soj": [
-[
-[
-"Stefan Czarniecki",
-"Jan Sobieski"
-],
-1,
-0
-]
-]
-}
+"top": "Fortel"
+},
+"d": ""
 },
 {
 "nr": 12,
 "n": "Kozacy zaporoscy",
 "k": "Szabla",
 "foto": "postacie/kozacy_zaporoscy.jpg",
-"m": {
-"soj": [
-[
-[
-"Bohdan Chmielnicki",
-"Jurko Bohun"
-],
-1,
-1
-]
-]
-}
+"m": {},
+"d": "„Na pohybel!”"
 },
 {
 "nr": 13,
@@ -223,19 +160,9 @@
 "k": "Fortel",
 "foto": "postacie/jan_onufry_zagloba.jpg",
 "m": {
-"zmiana": 1,
-"soj": [
-[
-[
-"Jan Skrzetuski",
-"Michał Wołodyjowski",
-"Roch Kowalski"
-],
-1,
-1
-]
-]
-}
+"zmiana": 1
+},
+"d": ""
 },
 {
 "nr": 14,
@@ -246,32 +173,24 @@
 "pada": [
 "Andrzej Kmicic"
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 15,
 "n": "Azja Tuhajbejowicz",
 "k": "Fortel",
 "foto": "postacie/azja_tuhajbejowicz.jpg",
-"m": {
-"elim": [
-"Michał Wołodyjowski",
-"Basia Wołodyjowska"
-]
-}
+"m": {},
+"d": "„Jam jest syn Tuhaj-beja!”"
 },
 {
 "nr": 16,
 "n": "Basia Wołodyjowska",
 "k": "Fortel",
 "foto": "postacie/basia_wolodyjowska.jpg",
-"m": {
-"ochr": [
-"Michał Wołodyjowski",
-"Ketling",
-"Adam Nowowiejski"
-]
-}
+"m": {},
+"d": "„Figę, nie afekt!”"
 },
 {
 "nr": 17,
@@ -279,18 +198,9 @@
 "k": "Fortel",
 "foto": "postacie/rzedzian.jpg",
 "m": {
-"odz": 1,
-"soj": [
-[
-[
-"Jan Skrzetuski",
-"Helena Kurcewiczówna"
-],
-2,
-0
-]
-]
-}
+"odz": 1
+},
+"d": ""
 },
 {
 "nr": 18,
@@ -298,45 +208,36 @@
 "k": "Fortel",
 "foto": "postacie/kuklinowski.jpg",
 "m": {
-"sab": "Szabla"
-}
+"konf": [
+[
+[
+"Andrzej Kmicic",
+"Ksiądz Kordecki",
+"Stary Kiemlicz"
+],
+3
+]
+]
+},
+"d": ""
 },
 {
 "nr": 19,
 "n": "Stary Kiemlicz",
 "k": "Fortel",
 "foto": "postacie/stary_kiemlicz.jpg",
-"m": {
-"soj": [
-[
-[
-"Andrzej Kmicic",
-"Oleńka Billewiczówna"
-],
-1,
-0
-]
-]
-}
+"m": {},
+"d": "„Ociec, prać?”|„Prać!”"
 },
 {
 "nr": 20,
-"n": "Anusia Borzobohata",
+"n": "Horpyna",
 "k": "Fortel",
-"foto": "postacie/anusia_borzobohata.jpg",
+"foto": "postacie/horpyna.jpg",
 "m": {
-"top": "Szabla",
-"soj": [
-[
-[
-"Jeremi Wiśniowiecki",
-"Stefan Czarniecki"
-],
-2,
-0
-]
-]
-}
+"top": "Szabla"
+},
+"d": ""
 },
 {
 "nr": 21,
@@ -345,7 +246,8 @@
 "foto": "postacie/general_muller.jpg",
 "m": {
 "top": "Autorytet"
-}
+},
+"d": ""
 },
 {
 "nr": 22,
@@ -357,14 +259,14 @@
 [
 [
 "Jurko Bohun",
-"Tuhaj-bej",
 "Kozacy zaporoscy"
 ],
 2,
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 23,
@@ -373,7 +275,8 @@
 "foto": "postacie/tatarski_zwiad.jpg",
 "m": {
 "zwiad": 1
-}
+},
+"d": ""
 },
 {
 "nr": 24,
@@ -385,14 +288,15 @@
 [
 [
 "Andrzej Kmicic",
-"Stefan Czarniecki",
+"Jan Kazimierz",
 "Michał Wołodyjowski",
 "Ksiądz Kordecki"
 ],
 4
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 25,
@@ -400,19 +304,19 @@
 "k": "Autorytet",
 "foto": "postacie/olenka_billewiczowna.jpg",
 "m": {
-"ochr": [
-"Andrzej Kmicic"
-],
 "soj": [
 [
 [
-"Andrzej Kmicic"
+"Andrzej Kmicic",
+"Stary Kiemlicz",
+"Jan Kazimierz"
 ],
 2,
-0
+1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 26,
@@ -420,29 +324,17 @@
 "k": "Autorytet",
 "foto": "postacie/ksiadz_kordecki.jpg",
 "m": {
-"wyd": [
-[
-"Obrona Jasnej Góry",
-"Obrona Kamieńca",
-"Obrona Zbaraża"
-],
-3
-],
 "ochr": "Autorytet"
-}
+},
+"d": ""
 },
 {
 "nr": 27,
 "n": "Janusz Radziwiłł",
 "k": "Autorytet",
 "foto": "postacie/janusz_radziwill.jpg",
-"m": {
-"elim": [
-"Paweł Sapieha",
-"Andrzej Kmicic",
-"Michał Wołodyjowski"
-]
-}
+"m": {},
+"d": "„Nie jestem eks-królowi|przyjacielem”"
 },
 {
 "nr": 28,
@@ -453,18 +345,16 @@
 "pada": [
 "Stefan Czarniecki"
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 29,
 "n": "Jan Kazimierz",
 "k": "Autorytet",
 "foto": "postacie/jan_kazimierz.jpg",
-"m": {
-"zakaz": [
-"Janusz Radziwiłł"
-]
-}
+"m": {},
+"d": "„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”"
 },
 {
 "nr": 30,
@@ -474,33 +364,33 @@
 "m": {
 "soj": [
 [
-[
-"Michał Wołodyjowski",
-"Husaria"
-],
+"Szabla",
 1,
-0
+1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 31,
-"n": "Paweł Sapieha",
+"n": "Islam Girej",
 "k": "Autorytet",
-"foto": "postacie/pawel_sapieha.jpg",
+"foto": "postacie/islam_girej.jpg",
 "m": {
 "soj": [
 [
 [
-"Stefan Czarniecki",
-"Jan Kazimierz"
+"Bohdan Chmielnicki",
+"Tuhaj-bej",
+"Tatarski zwiad"
 ],
 2,
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 32,
@@ -519,7 +409,8 @@
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 33,
@@ -538,7 +429,8 @@
 1
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 34,
@@ -551,33 +443,22 @@
 [
 "Bohdan Chmielnicki",
 "Jurko Bohun",
-"Kozacy zaporoscy",
 "Tuhaj-bej",
-"Tatarski zwiad"
+"Islam Girej"
 ],
 4
 ]
 ]
-}
+},
+"d": ""
 },
 {
 "nr": 35,
 "n": "Dwór królewski",
 "k": "Autorytet",
 "foto": "postacie/dwor_krolewski.jpg",
-"m": {
-"odz": 1,
-"soj": [
-[
-[
-"Jan Sobieski",
-"Paweł Sapieha"
-],
-2,
-0
-]
-]
-}
+"m": {},
+"d": "„Uszom się nie chce|wierzyć!”"
 },
 {
 "nr": 36,
@@ -585,17 +466,8 @@
 "k": "Autorytet",
 "foto": "postacie/konfederaci.jpg",
 "m": {
-"top": "Autorytet",
-"soj": [
-[
-[
-"Stefan Czarniecki",
-"Paweł Sapieha"
-],
-2,
-0
-]
-]
-}
+"sab": "Autorytet"
+},
+"d": ""
 }
 ]

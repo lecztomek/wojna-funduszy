@@ -7,7 +7,7 @@ from PIL import Image, ImageFilter, ImageOps, ImageStat
 CB, TMP = Path('assets/cb'), Path('out/cb_tmp')
 for d in ('ramki', 'rewersy/postacie', 'rewersy/wydarzenia', 'postacie', 'wydarzenia'): (CB / d).mkdir(parents=True, exist_ok=True)
 TMP.mkdir(parents=True, exist_ok=True)
-sp.run(['node', 'grafika/ramki.js', 'cb'], check=True); sp.run(['node', 'grafika/tor.js', 'cb'], check=True); sp.run(['node', 'grafika/instrukcja.js', 'cb'], check=True)
+sp.run(['node', 'grafika/ramki.js', 'cb'], check=True); sp.run(['node', 'grafika/tor.js', 'cb'], check=True); sp.run(['node', 'grafika/instrukcja.js', 'cb'], check=True); sp.run(['node', 'grafika/makieta.js', 'cb'], check=True)
 for t in ('postacie', 'wydarzenia'):
     for f in Path('assets', t).glob('*.jpg'):
         im = ImageOps.autocontrast(Image.open(f).convert('L'), cutoff=1)

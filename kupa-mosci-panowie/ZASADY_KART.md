@@ -1,13 +1,23 @@
 # Działanie kart, talia 0–4
 
-Przebieg partii bez zmian (wersja 6.6), z jednym wyjątkiem: **wygrany finał daje 3 punkty zwycięstwa zamiast 2**. Uściślenia, bez których efekty byłyby niejednoznaczne:
+Karta ma **jeden efekt albo żaden**. Cztery zwykłe rodzaje efektów:
 
-- **Uwięzienie** (Bohun) blokuje tylko jedną kartę: najwyższą Szablę przeciwnika. Przy remisie wybiera właściciel Bohuna. Dokładać nowe karty wolno zawsze.
-- **Najwyższa karta** = karta tej kategorii z największą liczbą w znaku, bez premii. Karty odporne się pomija. Przy remisie wybiera właściciel efektu.
-- **Odporny na efekty kart przeciwnika** = nie działają na niego: blokada punktacji, utrata premii (sabotaż), eliminacja, uwięzienie i słaby punkt.
-- **+1 za A lub B** liczy się raz. **Za każdego z nich** liczy się za każdą z wymienionych postaci w twojej drużynie.
-- **Słaby punkt**: karta nie daje punktów, dopóki wskazana postać leży u przeciwnika. Jej obecność nadal się liczy do premii.
-- **Eliminacja z kilkoma celami**: spadają wszystkie wskazane postacie, które były już odkryte.
-- **Obrona** = Obrona Jasnej Góry, Obrona Kamieńca, Obrona Zbaraża.
-- Premia i kara działają także na karcie, która w tej rundzie nie punktuje, ale jej punkty liczą się tylko, gdy punktuje jej kategoria.
-- Gdy zabraknie kart do dobrania (3 graczy), przetasuj odrzucone.
+- **Kombos**, „+2 za każdego, kogo mam”: premia za każdą pokazaną postać w twojej drużynie.
+- **Polowanie**, „+4 gdy wróg ma kogoś z nich”: premia raz, gdy choć jedna z nich leży u przeciwnika (przy 3 graczach: u któregokolwiek).
+- **Blokada**, „Wróg: nie punktuje najwyższa Szabla”: karta tej cechy z największą liczbą w znaku (bez premii) daje 0. Działa na każdego przeciwnika. Przy remisie wybiera właściciel efektu.
+- **Słaby punkt**, „0 dla mnie, gdy wróg ma”: karta nie punktuje, dopóki pokazana postać leży u przeciwnika.
+
+Osiem niepowtarzalnych sztuczek (każda tylko na jednej karcie):
+
+- **Zagłoba**: leży na stole na początku rundy → raz na partię dobierz drugie wydarzenie i wybierz jedno; potem żeton „Zużyte”.
+- **Rzędzian**: przy wystawieniu możesz zamienić kartę z ręki na dowolną z odrzuconych.
+- **Tatarski zwiad**: leży na stole na początku rundy → podejrzyj następne wydarzenie.
+- **Czarniecki**: leży na stole na początku rundy → możesz zrobić dodatkową, jawną wymianę.
+- **Kordecki**: na twoje Autorytety nie działa blokada, słaby punkt ani utrata premii.
+- **Sobieski**: +1 za każdą twoją Szablę, także gdy Szable nie punktują.
+- **Bohun**: wróg nie może wymienić swojej najwyższej Szabli (remis: wybiera właściciel Bohuna).
+- **Konfederaci**: Autorytety wroga nie dostają premii.
+
+Karta, która nie punktuje, nadal działa i liczy się do cudzych premii. Słabe postacie (Zagłoba, Wołodyjowski, Basia, Skrzetuski) są za to w wielu kombosach.
+
+Wygrana runda = 1 punkt, finał = 3. Gdy zabraknie kart do dobrania, przetasuj odrzucone. Rundy 2 i 3: najpierw dobrowolna wymiana, potem każdy dokłada nową kartę. Kto ma na stole za mało kart, dokłada brakujące przy wspólnym odsłanianiu.
