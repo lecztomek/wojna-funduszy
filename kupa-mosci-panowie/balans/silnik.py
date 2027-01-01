@@ -33,6 +33,10 @@ class Talia:
             return sum(1 << ix[a] for a in x)
         g = lambda p: [m(k['m'].get(p)) for k in karty]
         s.blok, s.sab, s.zakaz, s.wiez, s.elim, s.ochr, s.pada, s.front = map(g, ('blok', 'sab', 'zakaz', 'wiez', 'elim', 'ochr', 'pada', 'front'))
+        # szarza: premia tylko w rundzie wystawienia; glowy: premia, gdy jeden wróg ma 3 karty cechy; wraca: ze stołu na rękę
+        s.szarza = [k['m'].get('szarza', 0) for k in karty]; s.wraca = sum(1 << i for i, k in enumerate(karty) if k['m'].get('wraca'))
+        s.glowy = [(s.mk[KAT.index(k['m']['glowy'][0])], k['m']['glowy'][1]) if 'glowy' in k['m'] else None for k in karty]
+        s.nowe = 0  # ustawia Partia na początku rundy
         s.zmf = sum(1 << i for i, x in enumerate(s.front) if x)  # karty, które punktują dla posiadacza wskazanej postaci
         s.soj = [[(m(c) & ~(1 << i), v, kazdy) for c, v, kazdy in k['m'].get('soj', [])] for i, k in enumerate(karty)]
         s.konf = [[(m(c), v) for c, v in k['m'].get('konf', [])] for k in karty]
@@ -65,6 +69,8 @@ class Talia:
                 if h: b += v * (h if kazdy else 1)
             for c, v in s.konf[i]:
                 if c & ws: b += v
+            if s.szarza[i] and e >= 0 and s.nowe >> i & 1: b += s.szarza[i]
+            if s.glowy[i] and any((o & s.glowy[i][0]).bit_count() >= 3 for o in wrogowie): b += s.glowy[i][1]
             we, v = s.wyd[i]
             if v: b += (v if e in we else 0) if e >= 0 else v * len(we) / 12
             if s.pada[i] & ws and not pr >> i & 1: w[i] = 0; continue
@@ -195,7 +201,7 @@ class Partia:
         T = g.T; przed = list(g.st)
         for p, x, c in ruchy:
             if x is not None:
-                g.st[p] &= ~(1 << x); przed[p] &= ~(1 << x); g.odrz.append(x); g.S['wym'] += 1
+                g.st[p] &= ~(1 << x); przed[p] &= ~(1 << x); (g.rece[p] if T.wraca >> x & 1 else g.odrz).append(x); g.S['wym'] += 1
             g.st[p] |= 1 << c; g.rece[p].remove(c); g.zagrane[c] += 1
         for p, x, c in ruchy:
             if T.elim[c]:
@@ -213,7 +219,7 @@ class Partia:
         T = g.T; S = g.S
         for r in range(g.rund):
             e = g.wyd.pop(); kol = [(r + i) % g.n for i in range(g.n)]; g.inter = 0; g.cel_wiez = set()
-            poczatek = list(g.st); tyl = [p for p in range(g.n) if g.pz[p] < max(g.pz)]
+            poczatek = list(g.st); T.nowe = ~sum(g.st); tyl = [p for p in range(g.n) if g.pz[p] < max(g.pz)]
             if 'ostatni' in g.pogon: kol.sort(key=lambda p: -g.pz[p])
             for p in kol:
                 m = T.zmiana & g.st[p] & ~g.uzyte

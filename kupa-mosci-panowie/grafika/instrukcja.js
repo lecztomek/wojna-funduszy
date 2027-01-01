@@ -12,12 +12,15 @@ const efekty = [
   ['Słaby punkt: 0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
 ];
 const sztuczki = [
-  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię dobierz drugie wydarzenie i wybierz jedno z dwóch. Drugie odrzuć. Połóż na Zagłobie żeton „Zużyte”.'],
+  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię dobierz drugie wydarzenie i wybierz jedno z dwóch. Połóż na nim żeton „Zużyte”.'],
   ['Rzędzian', 'Gdy go wystawiasz, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
   ['Tatarski zwiad', 'Jeśli leży na stole na początku rundy, podejrzyj następne wydarzenie i odłóż je z powrotem.'],
   ['Stefan Czarniecki', 'Jeśli leży na stole na początku rundy, możesz w tej rundzie wymienić 2 karty zamiast 1. Pierwszą wymieniasz jawnie, przed innymi ruchami.'],
+  ['Husaria', 'Premia +5 tylko w rundzie, w której ją wystawiasz. Potem daje 0.'],
+  ['Longinus Podbipięta', 'Premia +6, gdy jeden z wrogów ma na stole co najmniej 3 karty ze znakiem szabel.'],
+  ['Jan Kazimierz', 'Gdy zdejmujesz go przy wymianie, wraca na rękę zamiast na odrzucone.'],
   ['Ksiądz Kordecki', 'Na twoje Autorytety, także na niego, nie działa blokada, słaby punkt, utrata premii ani zmiana strony.'],
-  ['Jan Sobieski', 'Premia +1 za każdą twoją kartę ze znakiem szabel, także gdy Szable dziś nie punktują. Liczysz karty, nie punkty: 3 takie karty to +3.'],
+  ['Jan Sobieski', 'Premia +1 za każdą twoją kartę ze znakiem szabel, także gdy Szable dziś nie punktują. Liczysz karty, nie punkty.'],
   ['Jurko Bohun', 'Wróg nie może zdjąć ze stołu swojej najwyższej Szabli. Inne karty wymienia normalnie.'],
   ['Roch i Braun', 'Gdy wróg ma <b>Zagłobę</b>, Roch daje swoje punkty jemu, nie tobie. Tak samo Braun, gdy wróg ma <b>Oleńkę</b>. Karta dalej leży u ciebie.'],
   ['Konfederaci', 'Autorytety wroga dają tylko liczbę ze znaku, bez premii.'],
@@ -46,11 +49,11 @@ const html = styl + `<div class="s"><div><h1>Kupą, mości panowie!</h1><p>Karci
 <div class="r"><h2 style="border:0;margin:0">Zwycięstwo</h2><p>Wygrana runda to <b>1 punkt</b>, a wygrany finał to <b>3 punkty</b>. Po ostatniej rundzie wygrywa gracz z największą liczbą punktów. Przy remisie wygrywa ten z remisujących, kto miał w finale mocniejszą drużynę. Jeśli nadal jest remis, dzielicie się zwycięstwem.</p></div></div>
 <div class="s"><div><h2>Liczenie punktów</h2><ol><li>Liczą się tylko karty z cechą, którą pokazuje wydarzenie.</li><li>Pomiń karty, które przez efekt nie punktują.</li><li>Dodaj punkty ze znaków oraz premie z efektów.</li></ol></div>
 <div class="r"><p><b>Ważne:</b> karta, która nie punktuje, <b>nadal działa</b>. Jej efekt jest czynny i liczy się jako sojusznik, także gdy jest zablokowana albo jej cecha nie punktuje.</p></div>
-<div><h2>Cztery zwykłe efekty</h2><div class="e">${efekty.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
-<div><h2>Wyjątkowe sztuczki</h2><div class="e">${sztuczki.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
-<div class="k"><div><h2>Najczęstsze pytania</h2><ul><li><b>Najwyższa karta</b> ma największą liczbę w znaku, bez premii. Karty chronione przez Kordeckiego pomiń. Przy remisie wybiera właściciel efektu.</li><li><b>Przy 3 graczach</b> „wróg” to każdy z pozostałych. Blokada działa na obu, a polowanie daje premię raz.</li><li><b>Wymieniam czy dokładam?</b> W rundach 2 i 3 jedno i drugie: najpierw wymiana, jeśli chcesz, potem nowa karta, którą dokłada każdy. Od rundy 4 już tylko wymiana.</li><li><b>Masz na stole za mało kart?</b> Dołóż brakujące razem z innymi, gdy wszyscy kładą zakryte. To nie jest wymiana.</li><li><b>Skończył się stos?</b> Przetasuj odrzucone.</li></ul></div>
+<div><h2>Cztery zwykłe efekty</h2><div class="e" style="font-size:10.2pt;line-height:1.17">${efekty.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
+<div><h2>Wyjątkowe sztuczki</h2><div class="e" style="font-size:10.2pt;line-height:1.17">${sztuczki.map(([a, b]) => `<p><i>${a}</i>${b}</p>`).join('')}</div></div>
+<div class="k"><div><h2>Najczęstsze pytania</h2><ul style="font-size:10pt;line-height:1.16"><li><b>Najwyższa karta</b> ma największą liczbę w znaku, bez premii. Karty chronione przez Kordeckiego pomiń. Przy remisie wybiera właściciel efektu.</li><li><b>Przy 3 graczach</b> „wróg” to każdy z pozostałych. Blokada działa na obu, a polowanie daje premię raz.</li><li><b>Wymieniam czy dokładam?</b> W rundach 2 i 3 jedno i drugie: najpierw wymiana, jeśli chcesz, potem nowa karta, którą dokłada każdy. Od rundy 4 już tylko wymiana.</li><li><b>Masz na stole za mało kart?</b> Dołóż brakujące razem z innymi, gdy wszyscy kładą zakryte. To nie jest wymiana.</li><li><b>Skończył się stos?</b> Przetasuj odrzucone.</li></ul></div>
 <div><h2>Przykład</h2><p style="margin-bottom:1.2mm">Obrona Jasnej Góry: Szabla i Autorytet. Wróg ma Janusza Radziwiłła, Kozaków, Krzysię, Müllera i Brauna.</p>
-<table style="font-size:10.2pt;line-height:1.16"><tr><td>Soroka: +3 za Kiemlicza</td><td class="n">1+3</td></tr><tr><td>Wołodyjowski</td><td class="n">2</td></tr><tr><td>Braun wroga: mam Oleńkę, więc liczy się mnie</td><td class="n">4</td></tr><tr><td>Oleńka: blokuje ją Müller</td><td class="n">0</td></tr><tr><td>Kiemlicz i Zagłoba: Fortel dziś nie punktuje</td><td class="n">0</td></tr><tr><td><b>Ty 10, wróg 8</b> (Janusz 3, Kozacy 3, Krzysia 2)</td><td class="n"><b>10 : 8</b></td></tr></table></div></div></div>`;
+<table style="font-size:10.2pt;line-height:1.16"><tr><td>Soroka: +3 za Kiemlicza</td><td class="n">1+3</td></tr><tr><td>Wołodyjowski</td><td class="n">3</td></tr><tr><td>Braun wroga: mam Oleńkę, więc liczy się mnie</td><td class="n">4</td></tr><tr><td>Oleńka: blokuje ją Müller</td><td class="n">0</td></tr><tr><td>Kiemlicz i Zagłoba: Fortel dziś nie punktuje</td><td class="n">0</td></tr><tr><td><b>Ty 11, wróg 8</b> (Janusz 3, Kozacy 3, Krzysia 2)</td><td class="n"><b>11 : 8</b></td></tr></table></div></div></div>`;
 // ściąga: 1/3 kartki A4 dla każdego gracza
 const sciaga = `<div class="c"><div class="g"><h1>Ściąga gracza</h1><div class="z">${znak('szabla')}${znak('fortel')}${znak('autorytet')}</div></div><div class="kk"><div>
 <h3>Runda</h3><p>1. Odkryj wydarzenie. 2. Ruchy. 3. Liczcie punkty. 4. Dobierz karty do <b>7</b> (2 graczy) lub <b>6</b> (3 graczy).</p>

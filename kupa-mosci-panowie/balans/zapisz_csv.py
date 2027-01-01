@@ -15,7 +15,9 @@ def opis(m):
     if 'konf' in m: c, v = m['konf'][0]; return 'Polowanie', f'+{v}, gdy wróg ma kogoś z nich: ' + ', '.join(c)
     if 'blok' in m: return 'Blokada', ', '.join(m['blok']) + ' u wroga nie punktuje'
     if 'top' in m: return 'Blokada', NAJ[m['top']] + ' wroga nie punktuje'
-    for k, t in dict(ochr='Wróg nie szkodzi moim Autorytetom', mob='Co rundę mogę wymienić na stole 2 karty zamiast 1', odz='Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych',
+    if 'szarza' in m: return 'Sztuczka', f"+{m['szarza']} tylko w rundzie, w której ją wystawiam"
+    if 'glowy' in m: return 'Sztuczka', f"+{m['glowy'][1]}, gdy wróg ma 3 karty ze znakiem {m['glowy'][0]}"
+    for k, t in dict(wraca='Gdy go wymieniam, wraca na rękę, a nie na odrzucone', ochr='Wróg nie szkodzi moim Autorytetom', mob='Co rundę mogę wymienić na stole 2 karty zamiast 1', odz='Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych',
                      wieztop='Wróg nie może wymienić najwyższej Szabli', sab='Autorytety wroga nie dostają premii',
                      zwiad='Na początku rundy podglądam następne wydarzenie', zmiana='Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch').items():
         if k in m: return 'Sztuczka', t

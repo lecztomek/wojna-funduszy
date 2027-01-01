@@ -91,16 +91,9 @@
 "k": "Szabla",
 "foto": "postacie/longinus_podbipieta.jpg",
 "m": {
-"soj": [
-[
-[
-"Jan Skrzetuski",
-"Michał Wołodyjowski",
-"Jan Onufry Zagłoba"
-],
-3,
-1
-]
+"glowy": [
+"Szabla",
+6
 ]
 },
 "d": ""
@@ -151,7 +144,7 @@
 "k": "Szabla",
 "foto": "postacie/husaria.jpg",
 "m": {
-"top": "Fortel"
+"szarza": 5
 },
 "d": ""
 },
@@ -361,8 +354,10 @@
 "n": "Jan Kazimierz",
 "k": "Autorytet",
 "foto": "postacie/jan_kazimierz.jpg",
-"m": {},
-"d": "„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”"
+"m": {
+"wraca": 1
+},
+"d": ""
 },
 {
 "nr": 30,

@@ -17,6 +17,9 @@ Sztuczki:
 - **Sobieski**: +1 za każdą twoją kartę ze znakiem szabel (liczą się karty, nie punkty), także gdy Szable nie punktują.
 - **Bohun**: wróg nie może wymienić swojej najwyższej Szabli (remis: wybiera właściciel Bohuna).
 - **Konfederaci**: Autorytety wroga nie dostają premii.
+- **Husaria**: +5 tylko w rundzie, w której weszła na stół (także w 1. rundzie).
+- **Longinus**: +6, gdy co najmniej jeden wróg ma 3 lub więcej kart ze znakiem szabel (liczą się karty, także zablokowane).
+- **Jan Kazimierz**: zdjęty przy wymianie wraca na rękę.
 - **Roch i Braun**: gdy wróg ma Zagłobę (Roch) albo Oleńkę (Braun), liczba ze znaku tej karty liczy się jemu, nie tobie. Karta dalej leży u ciebie, blokada jej wtedy nie dotyczy.
 
 Karta, która nie punktuje, nadal działa i liczy się do cudzych premii. Słabe postacie (Zagłoba, Wołodyjowski, Basia, Skrzetuski) są za to w wielu kombosach.

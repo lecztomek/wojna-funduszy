@@ -29,6 +29,9 @@ const kafelki = (m, d) => {
   if (m.blok) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', twarze: m.blok });
   if (m.top) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', znak: m.top, tekst: NAJ[m.top] });
   // niepowtarzalne: każda tylko na jednej karcie
+  if (m.szarza) o.push({ znakPkt: `+${m.szarza}`, haslo: 'Szarża!', tekst: 'tylko w rundzie,|w której ją wystawiam' });
+  if (m.glowy) o.push({ wrog: 1, znakPkt: `+${m.glowy[1]}`, haslo: 'gdy wróg ma 3 takie karty', znak: m.glowy[0], tekst: 'Ścinam|trzy głowy!' });
+  if (m.wraca) o.push({ haslo: 'Gdy go wymieniam', tekst: 'wraca mi na rękę,|a nie na odrzucone' });
   if (m.ochr) o.push({ haslo: 'Wróg im nie szkodzi', znak: m.ochr, tekst: 'moje ' + MN[m.ochr] });
   if (m.wieztop) o.push({ wrog: 1, haslo: 'Wróg: nie może wymienić', znak: m.wieztop, tekst: NAJ[m.wieztop] });
   if (m.sab) o.push({ wrog: 1, haslo: 'Wróg: bez premii', znak: m.sab, tekst: 'jego ' + MN[m.sab] });

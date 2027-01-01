@@ -1,15 +1,15 @@
 Rama;Kategoria;Nazwa;Pkt;Zdolnosc;Efekt;Foto;Nr
 1;Szabla;Andrzej Kmicic;4;Kombos;+3 za każdego, kogo mam: Janusz Radziwiłł, Stary Kiemlicz;postacie/andrzej_kmicic.jpg;1
-1;Szabla;Michał Wołodyjowski;2;;;postacie/michal_wolodyjowski.jpg;2
+1;Szabla;Michał Wołodyjowski;3;;;postacie/michal_wolodyjowski.jpg;2
 1;Szabla;Roch Kowalski;4;Sztuczka;Przechodzi na stronę wroga, gdy wróg ma: Jan Onufry Zagłoba;postacie/roch_kowalski.jpg;3
 1;Szabla;Ketling;2;Kombos;+2 za każdego, kogo mam: Michał Wołodyjowski, Krzysia Drohojowska, Basia Wołodyjowska;postacie/ketling.jpg;4
-1;Szabla;Jan Skrzetuski;2;;;postacie/jan_skrzetuski.jpg;5
+1;Szabla;Jan Skrzetuski;3;;;postacie/jan_skrzetuski.jpg;5
 1;Szabla;Soroka;1;Kombos;+3 za każdego, kogo mam: Andrzej Kmicic, Stary Kiemlicz;postacie/soroka.jpg;6
-1;Szabla;Longinus Podbipięta;1;Kombos;+3 za każdego, kogo mam: Jan Skrzetuski, Michał Wołodyjowski, Jan Onufry Zagłoba;postacie/longinus_podbipieta.jpg;7
+1;Szabla;Longinus Podbipięta;2;Sztuczka;+6, gdy wróg ma 3 karty ze znakiem Szabla;postacie/longinus_podbipieta.jpg;7
 1;Szabla;Jurko Bohun;3;Sztuczka;Wróg nie może wymienić najwyższej Szabli;postacie/jurko_bohun.jpg;8
 1;Szabla;Stefan Czarniecki;2;Sztuczka;Co rundę mogę wymienić na stole 2 karty zamiast 1;postacie/stefan_czarniecki.jpg;9
 1;Szabla;Tuhaj-bej;2;Kombos;+2 za każdego, kogo mam: Azja Tuhajbejowicz, Bohdan Chmielnicki, Tatarski zwiad;postacie/tuhaj_bej.jpg;10
-1;Szabla;Husaria;0;Blokada;Najwyższy Fortel wroga nie punktuje;postacie/husaria.jpg;11
+1;Szabla;Husaria;0;Sztuczka;+5 tylko w rundzie, w której ją wystawiam;postacie/husaria.jpg;11
 1;Szabla;Kozacy zaporoscy;3;;;postacie/kozacy_zaporoscy.jpg;12
 2;Fortel;Jan Onufry Zagłoba;1;Sztuczka;Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch;postacie/jan_onufry_zagloba.jpg;13
 2;Fortel;Bogusław Radziwiłł;3;Blokada;Andrzej Kmicic u wroga nie punktuje;postacie/boguslaw_radziwill.jpg;14
@@ -27,7 +27,7 @@ Rama;Kategoria;Nazwa;Pkt;Zdolnosc;Efekt;Foto;Nr
 3;Autorytet;Ksiądz Kordecki;2;Sztuczka;Wróg nie szkodzi moim Autorytetom;postacie/ksiadz_kordecki.jpg;26
 3;Autorytet;Janusz Radziwiłł;3;;;postacie/janusz_radziwill.jpg;27
 3;Autorytet;Karol Gustaw;4;Słaby punkt;0 dla mnie, gdy wróg ma: Stefan Czarniecki, Roch Kowalski;postacie/karol_gustaw.jpg;28
-3;Autorytet;Jan Kazimierz;3;;;postacie/jan_kazimierz.jpg;29
+3;Autorytet;Jan Kazimierz;4;Sztuczka;Gdy go wymieniam, wraca na rękę, a nie na odrzucone;postacie/jan_kazimierz.jpg;29
 3;Autorytet;Jan Sobieski;2;Sztuczka;+1 za każdą moją kartę ze znakiem Szabla (karty, nie punkty);postacie/jan_sobieski.jpg;30
 3;Autorytet;Islam Girej;2;Kombos;+2 za każdego, kogo mam: Bohdan Chmielnicki, Tuhaj-bej, Tatarski zwiad;postacie/islam_girej.jpg;31
 3;Autorytet;Krzysia Drohojowska;2;Kombos;+2 za każdego, kogo mam: Ketling, Basia Wołodyjowska, Michał Wołodyjowski;postacie/krzysia_drohojowska.jpg;32

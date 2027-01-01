@@ -94,14 +94,14 @@ NOWA = [
     _k('Jurko Bohun', 'Szabla', 3, wieztop='Szabla'),
     _k('Soroka', 'Szabla', 1, soj=_za(3, 'Andrzej Kmicic', 'Stary Kiemlicz')),
     _k('Kozacy zaporoscy', 'Szabla', 3),
-    _k('Jan Skrzetuski', 'Szabla', 2),
-    _k('Michał Wołodyjowski', 'Szabla', 2),
+    _k('Jan Skrzetuski', 'Szabla', 3),
+    _k('Michał Wołodyjowski', 'Szabla', 3),
     _k('Ketling', 'Szabla', 2, soj=_za(2, 'Michał Wołodyjowski', 'Krzysia Drohojowska', 'Basia Wołodyjowska')),
     _k('Tuhaj-bej', 'Szabla', 2, soj=_za(2, 'Azja Tuhajbejowicz', 'Bohdan Chmielnicki', 'Tatarski zwiad')),
     _k('Roch Kowalski', 'Szabla', 4, front=['Jan Onufry Zagłoba']),
-    _k('Longinus Podbipięta', 'Szabla', 1, soj=_za(3, 'Jan Skrzetuski', 'Michał Wołodyjowski', 'Jan Onufry Zagłoba')),
+    _k('Longinus Podbipięta', 'Szabla', 2, glowy=('Szabla', 6)),
     _k('Stefan Czarniecki', 'Szabla', 2, mob=1),
-    _k('Husaria', 'Szabla', 0, top='Fortel'),
+    _k('Husaria', 'Szabla', 0, szarza=5),
     _k('Bogusław Radziwiłł', 'Fortel', 3, blok=['Andrzej Kmicic']),
     _k('Azja Tuhajbejowicz', 'Fortel', 3),
     _k('Stary Kiemlicz', 'Fortel', 3),
@@ -117,7 +117,7 @@ NOWA = [
     _k('Karol Gustaw', 'Autorytet', 4, pada=['Stefan Czarniecki', 'Roch Kowalski']),
     _k('Jan Sobieski', 'Autorytet', 2, soj=[('Szabla', 1, 1)]),
     _k('Janusz Radziwiłł', 'Autorytet', 3),
-    _k('Jan Kazimierz', 'Autorytet', 3),
+    _k('Jan Kazimierz', 'Autorytet', 4, wraca=1),
     _k('Braun', 'Autorytet', 4, front=['Oleńka Billewiczówna']),
     _k('Oleńka Billewiczówna', 'Autorytet', 2, soj=_za(3, 'Andrzej Kmicic', 'Ketling')),
     _k('Islam Girej', 'Autorytet', 2, soj=_za(2, 'Bohdan Chmielnicki', 'Tuhaj-bej', 'Tatarski zwiad')),
@@ -130,5 +130,4 @@ NOWA = [
 # karty bez efektu: cytat w panelu na dole, żeby wszystkie karty wyglądały tak samo; | = nowa linia
 # Dosłownie z Trylogii (tekst: Wolne Lektury), tylko Janusz „Bogusław!!!” na życzenie właściciela. Mówi je postać z karty; u Kiemlicza pyta syn Kosma.
 PRZYDOMEK = {'Kozacy zaporoscy': '„Na pohybel!”', 'Jan Skrzetuski': '„Na żołnierskim my chlebie,|nie na dworskim chowani”', 'Michał Wołodyjowski': '„Nic to!”',
-             'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Bogusław!!!”',
-             'Jan Kazimierz': '„Gdym wyjeżdżał z ojczyzny,|świeciła mi łuna”'}
+             'Azja Tuhajbejowicz': '„Jam jest syn Tuhaj-beja!”', 'Stary Kiemlicz': '„Ociec, prać?”|„Prać!”', 'Basia Wołodyjowska': '„Figę, nie afekt!”', 'Janusz Radziwiłł': '„Bogusław!!!”',}
