@@ -24,6 +24,7 @@ Rules:
 
 - `nowa-gra/`: nowa gra planszowa, nad nią pracujemy. Zasady i nazwa: do ustalenia.
 - Katalog główny: gra „Wojna Funduszy" (karty, plansza, zasady) i wspólna maszynka do kart. Plików starej gry nie zmieniać bez prośby; zmiany w maszynce muszą być zgodne ze starymi layoutami.
+- Skończone zmiany commitować i wypychać prosto na `main`, bez pytania.
 - Repo ma ~280 MB grafik: nie otwierać obrazów i PDF-ów bez potrzeby.
 
 ### Maszynka do kart
@@ -38,4 +39,4 @@ Karty = CSV (separator `;`, wiersz = karta) + layout JSON (pozycje, fonty, ikony
 - `cards_9up_pdf.py`: arkusz jednostronny, dowolna siatka (`--grid`).
 - `out/` jest generowane, nie commitować.
 - `MegiSans.otf` to wersja demo: zamiast kropki `.` rysuje znaczek twórcy fontu. Do opisów z kropkami użyć innego fontu z polskimi znakami.
-- `cards_9up_duplex_a4.py` nie odwraca kolejności kolumn rewersów: przy niepełnej stronie lub różnych rewersach nie trafią one za swoje awersy.
+- `cards_9up_duplex_a4.py` ustawia rewersy lustrzanie, za swoimi awersami. Domyślnie druk z obrotem wzdłuż dłuższej krawędzi; dla krótszej `--flip short`.

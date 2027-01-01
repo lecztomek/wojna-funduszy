@@ -78,6 +78,9 @@ def main():
                     help="0 najlepsze krawędzie, 1 kompromis, 2 najmniej waży (domyślnie 1)")
     ap.add_argument("--margin-mm", type=float, default=10.0, help="Margines A4 w mm (domyślnie 10)")
     ap.add_argument("--gap-mm", type=float, default=4.0, help="Odstęp między kartami w mm (domyślnie 4)")
+    ap.add_argument("--flip", choices=["long", "short"], default="long",
+                    help="Obracanie kartki w druku dwustronnym: long = wzdłuż dłuższej krawędzi (domyślnie), "
+                         "short = wzdłuż krótszej (rewersy są wtedy też obracane o 180°)")
     ap.add_argument("--back-rotate180", action="store_true",
                     help="Obróć rewersy o 180° (jeśli po druku są do góry nogami)")
     ap.add_argument("--back-mirror", action="store_true",
@@ -113,7 +116,10 @@ def main():
     cell_w = usable_w // cols
     cell_h = usable_h // rows
 
-    def make_sheet(img_paths):
+    # przy obrocie wzdłuż krótszej krawędzi rewers wychodzi do góry nogami, więc go obracamy
+    back_rotate180 = args.back_rotate180 != (args.flip == "short")
+
+    def make_sheet(img_paths, back=False):
         page = Image.new("RGB", (page_w, page_h), (255, 255, 255))
         for i, path in enumerate(img_paths):
             col = i % cols
@@ -122,6 +128,13 @@ def main():
             y0 = margin + row * (cell_h + gap)
 
             im = Image.open(path).convert("RGB")
+            if back:
+                # lustrzane miejsce na stronie, żeby rewers trafił za swój awers
+                if args.flip == "long":
+                    x0 = page_w - x0 - cell_w
+                else:
+                    y0 = page_h - y0 - cell_h
+                im = transform_back(im, rotate180=back_rotate180, mirror=args.back_mirror)
             paste_contain(page, im, x0, y0, cell_w, cell_h)
 
         if args.cut_lines and gap > 0:
@@ -153,44 +166,7 @@ def main():
         else:
             b_chunk = backs[p * per_page:(p + 1) * per_page]
 
-        # transformacje rewersu (gdy drukarka/ustawienie duplex odwraca)
-        if args.back_rotate180 or args.back_mirror:
-            # robimy tymczasowe JPEG-i w pamięci już po transformacji
-            transformed = []
-            for bp in b_chunk:
-                im = Image.open(bp).convert("RGB")
-                im = transform_back(im, rotate180=args.back_rotate180, mirror=args.back_mirror)
-                tmp = BytesIO()
-                im.save(tmp, format="JPEG", quality=95, subsampling=1, optimize=True)
-                tmp.seek(0)
-                tmp.name = bp.name
-                transformed.append(tmp)
-            # teraz składamy z tych “obrazków” jak z plików (Image.open umie BytesIO z .name)
-            # prostsze: zapiszmy do pamięci jako obrazy PIL w make_sheet -> tutaj obejście:
-            # zrobimy sheet ręcznie:
-            page = Image.new("RGB", (page_w, page_h), (255, 255, 255))
-            for i, tmp in enumerate(transformed):
-                col = i % cols
-                row = i // cols
-                x0 = margin + col * (cell_w + gap)
-                y0 = margin + row * (cell_h + gap)
-                im = Image.open(tmp).convert("RGB")
-                paste_contain(page, im, x0, y0, cell_w, cell_h)
-            if args.cut_lines and gap > 0:
-                draw_cut_lines(page, margin, gap, cell_w, cell_h)
-            bio = BytesIO()
-            page.save(
-                bio,
-                format="JPEG",
-                quality=int(args.quality),
-                subsampling=int(args.subsampling),
-                optimize=True,
-                progressive=True,
-            )
-            bio.seek(0)
-            page_streams.append(bio)
-        else:
-            page_streams.append(make_sheet(b_chunk))
+        page_streams.append(make_sheet(b_chunk, back=True))
 
     a4_pt = (img2pdf.mm_to_pt(A4_W_MM), img2pdf.mm_to_pt(A4_H_MM))
     layout = img2pdf.get_layout_fun(a4_pt)
