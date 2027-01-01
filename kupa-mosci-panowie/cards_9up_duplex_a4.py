@@ -46,23 +46,14 @@ def paste_contain(dst: Image.Image, src: Image.Image, x0: int, y0: int, w: int, 
     dst.paste(src, (x, y))
 
 
-def draw_cut_lines(page: Image.Image, margin: int, gap: int, cell_w: int, cell_h: int, n: int = 3):
-    # Rysuje cienkie linie TYLKO w "gapach" i na marginesie (żeby nie wchodziły na karty)
+def draw_cut_lines(page: Image.Image, xs, ys, gap: int):
+    # cienkie szare linie przez całą kartkę: w środku przerw, a bez przerw dokładnie na styku kart
     d = ImageDraw.Draw(page)
     W, H = page.size
-
-    # pionowe (między kolumnami)
-    for i in range(1, n):
-        x_left = margin + i * cell_w + (i - 1) * gap
-        # linia w środku gapa
-        x = x_left + gap // 2
-        d.line([(x, margin), (x, H - margin)], fill=(0, 0, 0), width=max(1, gap // 20))
-
-    # poziome (między wierszami)
-    for i in range(1, n):
-        y_top = margin + i * cell_h + (i - 1) * gap
-        y = y_top + gap // 2
-        d.line([(margin, y), (W - margin, y)], fill=(0, 0, 0), width=max(1, gap // 20))
+    for x in xs:
+        d.line([(x, 0), (x, H)], fill=(120, 120, 120), width=2)
+    for y in ys:
+        d.line([(0, y), (W, y)], fill=(120, 120, 120), width=2)
 
 
 def main():
@@ -76,8 +67,8 @@ def main():
     ap.add_argument("--quality", type=int, default=85, help="Jakość JPEG stron (domyślnie 85)")
     ap.add_argument("--subsampling", type=int, default=1, choices=[0, 1, 2],
                     help="0 najlepsze krawędzie, 1 kompromis, 2 najmniej waży (domyślnie 1)")
-    ap.add_argument("--margin-mm", type=float, default=10.0, help="Margines A4 w mm (domyślnie 10)")
-    ap.add_argument("--gap-mm", type=float, default=4.0, help="Odstęp między kartami w mm (domyślnie 4)")
+    ap.add_argument("--margin-mm", type=float, default=5.0, help="Margines A4 w mm (domyślnie 5)")
+    ap.add_argument("--gap-mm", type=float, default=0.0, help="Odstęp między kartami w mm (domyślnie 0: karty się stykają, jedno cięcie na dwie)")
     ap.add_argument("--flip", choices=["long", "short"], default="long",
                     help="Obracanie kartki w druku dwustronnym: long = wzdłuż dłuższej krawędzi (domyślnie), "
                          "short = wzdłuż krótszej (rewersy są wtedy też obracane o 180°)")
@@ -85,11 +76,12 @@ def main():
                     help="Obróć rewersy o 180° (jeśli po druku są do góry nogami)")
     ap.add_argument("--back-mirror", action="store_true",
                     help="Odbij rewersy w poziomie (rzadko potrzebne)")
-    ap.add_argument("--per-page", type=int, choices=[4, 9], default=9, help="Kart na stronie: 9 (ok. 6x9 cm) albo 4 duże (ok. 9,4x14 cm)")
+    ap.add_argument("--per-page", type=int, choices=[4, 9], default=9, help="Kart na stronie: 9 (ok. 6,3x9,5 cm) albo 4 duże (ok. 9,4x14 cm)")
+    ap.add_argument("--trim", type=float, default=0, help="Utnij z każdego boku karty tyle procent szerokości (biały brzeg), karta wyjdzie większa")
     ap.add_argument("--gray", action="store_true", help="Strony w skali szarości (lżejszy PDF do druku czarno-białego)")
     ap.add_argument("--back-dpi", type=int, default=200, help="DPI stron z rewersami (domyślnie 200, lżejszy PDF)")
     ap.add_argument("--cut-lines", action="store_true",
-                    help="Dodaj linie cięcia w przerwach (gapach)")
+                    help="Dodaj linie cięcia")
     args = ap.parse_args()
 
     fronts = collect_jpegs(Path(args.fronts_dir))
@@ -118,6 +110,15 @@ def main():
     usable_h = page_h - 2 * margin - (rows - 1) * gap
     cell_w = usable_w // cols
     cell_h = usable_h // rows
+    # komórka = dokładnie karta, całość na środku kartki
+    w0, h0 = Image.open(fronts[0]).size
+    t = round(w0 * args.trim / 100)
+    k = min(cell_w / (w0 - 2 * t), cell_h / (h0 - 2 * t))
+    cell_w, cell_h = int((w0 - 2 * t) * k), int((h0 - 2 * t) * k)
+    left = (page_w - cols * cell_w - (cols - 1) * gap) // 2
+    top = (page_h - rows * cell_h - (rows - 1) * gap) // 2
+    xs = [left] + [left + i * (cell_w + gap) - gap // 2 for i in range(1, cols)] + [left + cols * cell_w + (cols - 1) * gap]
+    ys = [top] + [top + i * (cell_h + gap) - gap // 2 for i in range(1, rows)] + [top + rows * cell_h + (rows - 1) * gap]
 
     # przy obrocie wzdłuż krótszej krawędzi rewers wychodzi do góry nogami, więc go obracamy
     back_rotate180 = args.back_rotate180 != (args.flip == "short")
@@ -127,10 +128,12 @@ def main():
         for i, path in enumerate(img_paths):
             col = i % cols
             row = i // cols
-            x0 = margin + col * (cell_w + gap)
-            y0 = margin + row * (cell_h + gap)
+            x0 = left + col * (cell_w + gap)
+            y0 = top + row * (cell_h + gap)
 
             im = Image.open(path).convert("RGB")
+            t = round(im.width * args.trim / 100)
+            im = im.crop((t, t, im.width - t, im.height - t))
             if back:
                 # lustrzane miejsce na stronie, żeby rewers trafił za swój awers
                 if args.flip == "long":
@@ -140,8 +143,8 @@ def main():
                 im = transform_back(im, rotate180=back_rotate180, mirror=args.back_mirror)
             paste_contain(page, im, x0, y0, cell_w, cell_h)
 
-        if args.cut_lines and gap > 0:
-            draw_cut_lines(page, margin, gap, cell_w, cell_h, cols)
+        if args.cut_lines and not back:
+            draw_cut_lines(page, xs, ys, gap)
 
         if back and args.back_dpi < dpi:
             page = page.resize((mm_to_px(A4_W_MM, args.back_dpi), mm_to_px(A4_H_MM, args.back_dpi)), Image.LANCZOS)
@@ -181,7 +184,7 @@ def main():
     pdf_bytes = img2pdf.convert(page_streams, layout_fun=layout)
     Path(args.output_pdf).write_bytes(pdf_bytes)
 
-    print(f"OK: {args.output_pdf} | arkusze: {pages} | strony PDF: {pages*2} | awersy: {len(fronts)} | rewersy: {len(backs)}")
+    print(f"OK: {args.output_pdf} | karta {cell_w / dpi * 2.54:.1f} x {cell_h / dpi * 2.54:.1f} cm | arkusze: {pages} | strony PDF: {pages*2} | awersy: {len(fronts)} | rewersy: {len(backs)}")
 
 
 if __name__ == "__main__":

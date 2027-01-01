@@ -18,6 +18,7 @@ Karciana gra taktyczna (2–3 osoby), Trylogia Sienkiewicza. Leży w repo `wojna
 - `grafika/instrukcja.js [cb]`: instrukcja (2 strony) i ściągi graczy; po zmianie zasad poprawić tu i w `ZASADY_KART.md`.
 - `grafika/makieta.js [cb]`: wszystkie ruchy partii narysowane krok po kroku (strona na 2 i na 3 graczy); musi się zgadzać z `graj()` w `silnik.py`.
 - PDF-y mają być lekkie dla drukarki: szarości (`--gray`), zwykłe JPEG-i, nie progresywne.
+- 9 na kartce, karty stykają się bez przerw (życzenie właściciela: łatwo ciąć; margines 5 mm, `--trim 1.3` ucina biały brzeg) = karta ok. 6,3 × 9,5 cm.
 - Duże karty (4 na kartce, ok. 9,4 × 14 cm): `--per-page 4 --margin-mm 6`, robi je `czarnobiale.py` -> `out/*_duze_cb.pdf`.
 - Wersja czarno-biała: `python3 czarnobiale.py` -> `out/*_cb.pdf` (pasek czarny = Szabla, biały = Fortel, szary = Autorytet). Po każdej zmianie kart zrobić też ją.
 

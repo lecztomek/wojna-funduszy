@@ -27,7 +27,7 @@ for t in ('postacie', 'wydarzenia'):
         sp.run([sys.executable, 'generate_cards.py', '--layout', TMP / 'l.json', '--csv', TMP / 'k.csv', '--assets', CB, '--out', f'out/{t}_cb/', '--format', 'jpeg', '--jpeg-quality', '93'], check=True, stdout=sp.DEVNULL)
     for f in Path(f'out/{t}_cb').glob('*.jpg'): Image.open(f).convert('L').save(f, quality=93)
     n = len(list(Path(f'out/{t}_cb').glob('*.jpg'))); assert n == len(R), (t, n)
-    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_cb.pdf', '--cut-lines', '--gray', '--quality', '72'], check=True)
+    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_cb.pdf', '--trim', '1.3', '--cut-lines', '--gray', '--quality', '72'], check=True)
     # duże karty, 4 na kartce
-    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_duze_cb.pdf', '--per-page', '4', '--margin-mm', '6', '--dpi', '270', '--back-dpi', '150', '--cut-lines', '--gray', '--quality', '72'], check=True)
+    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_duze_cb.pdf', '--per-page', '4', '--margin-mm', '6', '--dpi', '270', '--back-dpi', '150', '--trim', '1.3', '--cut-lines', '--gray', '--quality', '72'], check=True)
 shutil.rmtree(TMP)
