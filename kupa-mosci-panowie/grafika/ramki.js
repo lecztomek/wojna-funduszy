@@ -1,8 +1,11 @@
-// Rysuje ramki kart i zaślepkę obrazka: node grafika/ramki.js
+// Rysuje ramki kart i zaślepkę obrazka: node grafika/ramki.js [cb]   (cb = wersja czarno-biała do assets/cb)
 const { chromium } = require('playwright'); const path = require('path');
-const W = 1024, H = 1536, OUT = path.join(__dirname, '../assets/ramki');
+const W = 1024, H = 1536, CB = process.argv[2] === 'cb', OUT = path.join(__dirname, CB ? '../assets/cb/ramki' : '../assets/ramki');
 const KAT = { 1: { c: '#8A1C22', d: '#3A080B', znak: 'szabla' }, 2: { c: '#A85A1C', d: '#45200A', znak: 'lis' }, 3: { c: '#234A82', d: '#0D1D3A', znak: 'korona' } };
-const GOLD = '#B98A3A';
+const GOLD = CB ? '#6E6E6E' : '#B98A3A';
+// czarno-białe: kategorię odróżnia pasek (czarny / biały / szary) i kształt znaku
+if (CB) [['#000000', '#000000'], ['#FFFFFF', '#FFFFFF'], ['#BDBDBD', '#BDBDBD']].forEach((p, i) => Object.assign(KAT[i + 1], { c: '#2A2A2A', d: '#000000', pas: p }));
+const szaro = s => CB ? s.replace(/#([0-9A-F]{2})([0-9A-F]{2})([0-9A-F]{2})\b/g, (_, r, g, b) => { const y = Math.round(.299 * parseInt(r, 16) + .587 * parseInt(g, 16) + .114 * parseInt(b, 16)).toString(16).padStart(2, '0'); return '#' + y + y + y; }) : s;
 // okno z wciętymi narożnikami
 const okno = (x, y, w, h, r) => `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 0 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 0 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 0 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 0 ${x + r} ${y}Z`;
 const papier = `<filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="5" seed="7"/>
@@ -49,11 +52,11 @@ const znakCechy = (x, y, k, skala = 1, pusty = false) => `${defsZnaku(k)}<g tran
 // karta postaci ma z lewej pasek cechy (widoczny w wachlarzu), więc okno i pole efektu są węższe
 const rama = k => { const L = k.znak ? 162 : 84, S = 940 - L, M = L + S / 2; return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${papier}
   <radialGradient id="g" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#FBF3DF"/><stop offset="1" stop-color="#EBD8AF"/></radialGradient>
-  <linearGradient id="pas" x2="0" y2="1"><stop stop-color="${k.c}"/><stop offset="1" stop-color="${k.d}"/></linearGradient>
+  <linearGradient id="pas" x2="0" y2="1"><stop stop-color="${k.pas ? k.pas[0] : k.c}"/><stop offset="1" stop-color="${k.pas ? k.pas[1] : k.d}"/></linearGradient>
   <mask id="m"><rect width="100%" height="100%" fill="#fff"/><path d="${okno(L, 262, S, 826, 46)}" fill="#000"/></mask></defs>
   <g mask="url(#m)">
-    <rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" filter="url(#p)" opacity=".55"/>
-    ${k.znak ? `<path d="M138 30 H64 Q30 30 30 64 V1472 Q30 1506 64 1506 H138Z" fill="url(#pas)"/><path d="M138 30 V1506" stroke="${GOLD}" stroke-width="5"/>` : ''}
+    ${CB ? '<rect width="100%" height="100%" fill="#FFFFFF"/>' : '<rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" filter="url(#p)" opacity=".55"/>'}
+    ${k.znak ? `<path d="M138 30 H64 Q30 30 30 64 V1472 Q30 1506 64 1506 H138Z" fill="url(#pas)"/><path d="M138 30 V1506" stroke="${CB ? '#000000' : GOLD}" stroke-width="5"/>` : ''}
     <rect x="30" y="30" width="964" height="1476" rx="34" fill="none" stroke="${k.c}" stroke-width="12"/>
     <rect x="46" y="46" width="932" height="1444" rx="24" fill="none" stroke="${GOLD}" stroke-width="4"/>
   </g>
@@ -71,7 +74,7 @@ const zaslepka = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="$
    <ellipse cy="690" rx="112" ry="142"/><path d="M-142 620 Q-150 480 0 462 Q150 480 142 620 Q0 582 -142 620Z"/>
    <path d="M62 500 Q66 360 176 318 Q160 420 96 512Z"/></g></svg>`;
 // --- wydarzenia i rewersy ---
-const ZIEL = { c: '#2F5D46', d: '#183628' };
+const ZIEL = CB ? { c: '#2A2A2A', d: '#000000' } : { c: '#2F5D46', d: '#183628' };
 const font = `<style>@font-face{font-family:GG;src:url(data:font/ttf;base64,${require('fs').readFileSync(path.join(__dirname, '../fonty/GrenzeGotisch-SemiBold.ttf')).toString('base64')})}</style>`;
 // medalion kategorii z podpisem (ikona na karcie wydarzenia)
 const znak = (k, podpis) => `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="252">${font}
@@ -108,7 +111,7 @@ const rewers = (k, srodek, kolo) => {
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
-  const zapisz = async (svg, plik) => { await p.setContent(`<body style="margin:0;background:transparent">${svg}`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, plik), omitBackground: true }); };
+  const zapisz = async (svg, plik) => { await p.setContent(`<body style="margin:0;background:transparent">${szaro(svg)}`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, plik), omitBackground: true }); };
   for (const [n, k] of Object.entries(KAT)) await zapisz(rama(k), `rama_${n}.png`);
   await zapisz(zaslepka, 'zaslepka.png'); await zapisz(zaslepkaW, 'zaslepka_wydarzenie.png');
   await zapisz(rama(ZIEL), 'rama_wydarzenie.png');
@@ -117,7 +120,9 @@ const rewers = (k, srodek, kolo) => {
   await p.setViewportSize({ width: W, height: H });
   // osobne foldery, bo tak przyjmuje je cards_9up_duplex_a4.py
   for (const [n, k, s, c] of [['postacie', { c: '#7A2226', d: '#3F0F13' }, SZABLE, '#8E1F24'], ['wydarzenia', ZIEL, SLONCE, '#2F5D46']]) {
-    await p.setContent(`<body style="margin:0">${rewers(k, s, c)}`); await p.evaluate(() => document.fonts.ready);
+    // czarno-biały rewers jest jasny: mniej tonera
+    const r = CB ? rewers({ c: '#FFFFFF', d: '#FFFFFF' }, s, '#FFFFFF').replace(/#F0DDAE/g, '#111111').replace('#F6EACB', '#FFFFFF').replace('rx="34" fill="url(#g)"', 'rx="34" fill="#FFFFFF" stroke="#111111" stroke-width="12"') : rewers(k, s, c);
+    await p.setContent(`<body style="margin:0">${szaro(r)}`); await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(OUT, '../rewersy', n, 'rewers.jpg'), type: 'jpeg', quality: 95 });
   }
   await b.close();
