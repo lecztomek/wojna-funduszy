@@ -3,3 +3,6 @@ out_wydarzenia2/
 /out_wydarzenia3
 
 .venv/
+
+/out/
+__pycache__/
