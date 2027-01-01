@@ -12,11 +12,11 @@ const efekty = [
   ['Słaby punkt: 0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
 ];
 const sztuczki = [
-  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię dobierz drugie wydarzenie i wybierz jedno z dwóch. Połóż na nim żeton „Zużyte”.'],
+  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię możesz odrzucić odkryte wydarzenie i odkryć nowe z kupki. Połóż na nim żeton „Zużyte”.'],
   ['Rzędzian', 'Gdy go wystawiasz, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
   ['Tatarski zwiad', 'Jeśli leży na stole na początku rundy, podejrzyj następne wydarzenie i odłóż je z powrotem.'],
   ['Stefan Czarniecki', 'Jeśli leży na stole na początku rundy, możesz w tej rundzie wymienić 2 karty zamiast 1. Pierwszą wymieniasz jawnie, przed innymi ruchami.'],
-  ['Husaria', 'Premia +5 tylko w rundzie, w której ją wystawiasz. Potem daje 0.'],
+  ['Husaria', 'Premia +5 do Szabli, tylko w rundzie, w której ją wystawiasz. Potem daje 0.'],
   ['Longinus Podbipięta', 'Premia +6, gdy jeden z wrogów ma na stole co najmniej 3 karty ze znakiem szabel.'],
   ['Jan Kazimierz', 'Gdy zdejmujesz go przy wymianie, wraca na rękę zamiast na odrzucone.'],
   ['Ksiądz Kordecki', 'Na twoje Autorytety, także na niego, nie działa blokada, słaby punkt, utrata premii ani zmiana strony.'],

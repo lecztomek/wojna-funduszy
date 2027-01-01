@@ -227,7 +227,7 @@ class Partia:
                     sr = sum(g.ocena(p, g.st[p], r, x) for x in range(len(WYD))) / len(WYD)
                     if g.ocena(p, g.st[p], r, e) < sr:
                         b = m & -m; g.uzyte |= b; g.akt[b.bit_length() - 1] += 1; n = g.wyd.pop(); S['zmiana'] += 1
-                        if g.ocena(p, g.st[p], r, n) > g.ocena(p, g.st[p], r, e): e = n; g.inter = 1
+                        e = n; g.inter = 1  # nowe wydarzenie w ciemno, bez wyboru
                         break
             for p in range(g.n): g.wiedza[p] = g.wyd[-1] if T.zwiad & g.st[p] and r < g.rund - 1 else None
             if r == 0:

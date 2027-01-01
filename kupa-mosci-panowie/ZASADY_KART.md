@@ -9,7 +9,7 @@ Karta ma **jeden efekt albo żaden**. Cztery zwykłe rodzaje efektów:
 
 Sztuczki:
 
-- **Zagłoba**: leży na stole na początku rundy → raz na partię dobierz drugie wydarzenie i wybierz jedno; potem żeton „Zużyte”.
+- **Zagłoba**: leży na stole na początku rundy → raz na partię możesz odrzucić odkryte wydarzenie i odkryć nowe z kupki (w ciemno, nowe obowiązuje); potem żeton „Zużyte”.
 - **Rzędzian**: przy wystawieniu możesz zamienić kartę z ręki na dowolną z odrzuconych.
 - **Tatarski zwiad**: leży na stole na początku rundy → podejrzyj następne wydarzenie.
 - **Czarniecki**: leży na stole na początku rundy → możesz wymienić 2 karty zamiast 1; pierwszą jawnie, przed innymi ruchami.

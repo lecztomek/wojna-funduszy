@@ -29,7 +29,7 @@ const kafelki = (m, d) => {
   if (m.blok) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', twarze: m.blok });
   if (m.top) o.push({ wrog: 1, haslo: 'Wróg: nie punktuje', znak: m.top, tekst: NAJ[m.top] });
   // niepowtarzalne: każda tylko na jednej karcie
-  if (m.szarza) o.push({ znakPkt: `+${m.szarza}`, haslo: 'Szarża!', tekst: 'tylko w rundzie,|w której ją wystawiam' });
+  if (m.szarza) o.push({ znakPkt: `+${m.szarza}`, haslo: 'Szabli. Szarża!', znak: 'Szabla', tekst: 'tylko w rundzie,|gdy ją wystawiam' });
   if (m.glowy) o.push({ wrog: 1, znakPkt: `+${m.glowy[1]}`, haslo: 'gdy wróg ma 3 takie karty', znak: m.glowy[0], tekst: 'Ścinam|trzy głowy!' });
   if (m.wraca) o.push({ haslo: 'Gdy go wymieniam', tekst: 'wraca mi na rękę,|a nie na odrzucone' });
   if (m.ochr) o.push({ haslo: 'Wróg im nie szkodzi', znak: m.ochr, tekst: 'moje ' + MN[m.ochr] });
@@ -38,7 +38,7 @@ const kafelki = (m, d) => {
   if (m.mob) o.push({ haslo: 'Co rundę', tekst: 'mogę wymienić na stole|2 karty zamiast 1' });
   if (m.odz) o.push({ haslo: 'Gdy go wystawiam', tekst: 'zamieniam kartę z ręki|na dowolną z odrzuconych' });
   if (m.zwiad) o.push({ haslo: 'Na początku rundy', tekst: 'podglądam|następne wydarzenie' });
-  if (m.zmiana) o.push({ haslo: 'Raz na partię', tekst: 'dobieram drugie wydarzenie|i wybieram jedno z dwóch' });
+  if (m.zmiana) o.push({ haslo: 'Raz na partię', tekst: 'odrzucam wydarzenie|i odkrywam nowe' });
   if (!o.length) o.push({ przydomek: d });
   return o;
 };
