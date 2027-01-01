@@ -52,7 +52,7 @@ const html = styl + `<div class="s"><div><h1>Kupą, mości panowie!</h1><p>Karci
 // ściąga: 1/3 kartki A4 dla każdego gracza
 const sciaga = `<div class="c"><div class="g"><h1>Ściąga gracza</h1><div class="z">${znak('szabla')}${znak('fortel')}${znak('autorytet')}</div></div><div class="kk"><div>
 <h3>Runda</h3><p>1. Odkryj wydarzenie. 2. Ruchy. 3. Liczcie punkty. 4. Dobierz karty do <b>7</b> (2 graczy) lub <b>6</b> (3 graczy).</p>
-<h3>Ruchy w rundzie nr</h3><table><tr><td class="n">1</td><td>Dwie karty odkryte, trzecia jednocześnie</td></tr><tr><td class="n">2 i 3</td><td>Jawna wymiana, jeśli chcesz. Potem nowa karta jednocześnie</td></tr><tr><td class="n">od 4</td><td>Jedna wymiana jednocześnie, jeśli chcesz</td></tr></table>
+<h3>Ruchy w rundzie nr</h3><table><tr><td class="n">1</td><td>Dwie odkryte, trzecia jednocześnie</td></tr><tr><td class="n">2 i 3</td><td>Jawna wymiana, jeśli chcesz. Potem nowa karta jednocześnie</td></tr><tr><td class="n">od 4</td><td>Wymiana jednocześnie, jeśli chcesz</td></tr></table>
 <h3>Zwycięstwo</h3><p>Runda: <b>1 punkt</b>. Finał: <b>3 punkty</b>. Remis rundy: nikt.</p></div><div>
 <h3>Punkty w rundzie</h3><p>Liczą się tylko cechy z wydarzenia: liczba w znaku + premie. Karta, która nie punktuje, <b>nadal działa</b> i liczy się jako sojusznik.</p>
 <h3>Pamiętaj</h3><ul><li><b>Najwyższa karta:</b> największa liczba w znaku, bez premii.</li><li><b>Odporny:</b> nie działa na niego blokada, sabotaż, eliminacja, uwięzienie ani słaby punkt.</li><li><b>„A lub B”</b>: premia raz. <b>„Za każdego”</b>: za każdą postać.</li><li><b>Eliminacja</b> trafia tylko w karty odkryte wcześniej. Puste miejsce uzupełniasz w następnej rundzie.</li></ul></div></div></div>`;
