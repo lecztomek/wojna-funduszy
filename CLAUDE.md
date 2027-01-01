@@ -1,4 +1,4 @@
-# Wojna Funduszy + nowa gra planszowa
+# Wojna Funduszy
 
 ## Token budget & delegation
 
@@ -22,8 +22,8 @@ Rules:
 
 ## Project
 
-- `nowa-gra/`: nowa gra planszowa, nad nią pracujemy. Zasady i nazwa: do ustalenia.
 - Katalog główny: gra „Wojna Funduszy" (karty, plansza, zasady) i wspólna maszynka do kart. Plików starej gry nie zmieniać bez prośby; zmiany w maszynce muszą być zgodne ze starymi layoutami.
+- Nowej gry planszowej (ani jej prób) nie wrzucać do tego repo bez wyraźnej prośby.
 - Skończone zmiany commitować i wypychać prosto na `main`, bez pytania.
 - Repo ma ~280 MB grafik: nie otwierać obrazów i PDF-ów bez potrzeby.
 
@@ -32,7 +32,7 @@ Rules:
 Karty = CSV (separator `;`, wiersz = karta) + layout JSON (pozycje, fonty, ikony, tła) + folder assets. Uruchamiać z katalogu głównego (fonty leżą tutaj):
 
     pip install -r requirements.txt
-    python3 generate_cards3.py --layout nowa-gra/layout.json --csv nowa-gra/karty.csv --assets nowa-gra/assets --out out/karty --format jpeg
+    python3 generate_cards3.py --layout layout_wydarzenia4.json --csv wydarzenia4.csv --assets assets --out out/karty --format jpeg
     python3 cards_9up_duplex_a4.py out/karty <folder_z_rewersem> out/karty.pdf --cut-lines
 
 - Używać `generate_cards3.py` (najnowsza wersja, `generate_cards2.py` jest stara). Opcje layoutu `place.photo`, `place.icon_rows`, `place.value_icons` są opisane w docstringach i kodzie. Wzór: `layout_wydarzenia4.json` + `wydarzenia4.csv`.
