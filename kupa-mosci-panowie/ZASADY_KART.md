@@ -12,9 +12,9 @@ Sztuczki:
 - **Zagłoba**: leży na stole na początku rundy → raz na partię dobierz drugie wydarzenie i wybierz jedno; potem żeton „Zużyte”.
 - **Rzędzian**: przy wystawieniu możesz zamienić kartę z ręki na dowolną z odrzuconych.
 - **Tatarski zwiad**: leży na stole na początku rundy → podejrzyj następne wydarzenie.
-- **Czarniecki**: leży na stole na początku rundy → możesz zrobić dodatkową, jawną wymianę.
+- **Czarniecki**: leży na stole na początku rundy → możesz wymienić 2 karty zamiast 1; pierwszą jawnie, przed innymi ruchami.
 - **Kordecki**: na twoje Autorytety nie działa blokada, słaby punkt, utrata premii ani zmiana strony.
-- **Sobieski**: +1 za każdą twoją Szablę, także gdy Szable nie punktują.
+- **Sobieski**: +1 za każdą twoją kartę ze znakiem szabel (liczą się karty, nie punkty), także gdy Szable nie punktują.
 - **Bohun**: wróg nie może wymienić swojej najwyższej Szabli (remis: wybiera właściciel Bohuna).
 - **Konfederaci**: Autorytety wroga nie dostają premii.
 - **Roch i Braun**: gdy wróg ma Zagłobę (Roch) albo Oleńkę (Braun), liczba ze znaku tej karty liczy się jemu, nie tobie. Karta dalej leży u ciebie, blokada jej wtedy nie dotyczy.

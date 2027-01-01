@@ -22,7 +22,7 @@ const NR = { Szabla: 1, Fortel: 2, Autorytet: 3 }, MN = { Szabla: 'Szable', Fort
 // mechanika -> kafelki {wrog, haslo, twarze | znak+tekst | tekst}
 const kafelki = (m, d) => {
   const o = [];
-  for (const [c, v, kazdy] of m.soj || []) o.push(!Array.isArray(c) ? { znakPkt: `+${v}`, haslo: 'za każdą, którą mam', znak: c, tekst: 'moja ' + c } : { znakPkt: `+${v}`, haslo: c.length === 1 ? 'gdy mam' : kazdy ? 'za każdego, kogo mam' : 'gdy mam choć jednego', twarze: c });
+  for (const [c, v, kazdy] of m.soj || []) o.push(!Array.isArray(c) ? { znakPkt: `+${v}`, haslo: 'za każdą moją kartę', znak: c, tekst: 'z takim znakiem|(karty, nie punkty)' } : { znakPkt: `+${v}`, haslo: c.length === 1 ? 'gdy mam' : kazdy ? 'za każdego, kogo mam' : 'gdy mam choć jednego', twarze: c });
   for (const [c, v] of m.konf || []) o.push({ wrog: 1, znakPkt: `+${v}`, haslo: c.length > 1 ? 'gdy wróg ma kogoś z nich' : 'gdy wróg ma', twarze: c });
   if (m.pada) o.push({ wrog: 1, znakPkt: '0', haslo: m.pada.length > 1 ? 'dla mnie, gdy wróg ma kogoś' : 'dla mnie, gdy wróg ma', twarze: m.pada });
   if (m.front) o.push({ wrog: 1, haslo: 'Przechodzi do wroga, który ma', twarze: m.front });
@@ -31,7 +31,7 @@ const kafelki = (m, d) => {
   if (m.ochr) o.push({ haslo: 'Wróg im nie szkodzi', znak: m.ochr, tekst: 'moje ' + MN[m.ochr] });
   if (m.wieztop) o.push({ wrog: 1, haslo: 'Wróg: nie może wymienić', znak: m.wieztop, tekst: NAJ[m.wieztop] });
   if (m.sab) o.push({ wrog: 1, haslo: 'Wróg: bez premii', znak: m.sab, tekst: 'jego ' + MN[m.sab] });
-  if (m.mob) o.push({ haslo: 'Co rundę', tekst: 'mogę zrobić|dodatkową wymianę' });
+  if (m.mob) o.push({ haslo: 'Co rundę', tekst: 'mogę wymienić na stole|2 karty zamiast 1' });
   if (m.odz) o.push({ haslo: 'Gdy go wystawiam', tekst: 'zamieniam kartę z ręki|na dowolną z odrzuconych' });
   if (m.zwiad) o.push({ haslo: 'Na początku rundy', tekst: 'podglądam|następne wydarzenie' });
   if (m.zmiana) o.push({ haslo: 'Raz na partię', tekst: 'dobieram drugie wydarzenie|i wybieram jedno z dwóch' });

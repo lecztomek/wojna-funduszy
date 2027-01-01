@@ -10,11 +10,11 @@ def opis(m):
     if not m: return '', ''
     if 'soj' in m:
         c, v, _ = m['soj'][0]
-        if isinstance(c, str): return 'Sztuczka', f'+{v} za każdą moją kartę: {c}'
+        if isinstance(c, str): return 'Sztuczka', f'+{v} za każdą moją kartę ze znakiem {c} (karty, nie punkty)'
         return 'Kombos', f'+{v} za każdego, kogo mam: ' + ', '.join(c)
     if 'konf' in m: c, v = m['konf'][0]; return 'Polowanie', f'+{v}, gdy wróg ma kogoś z nich: ' + ', '.join(c)
     if 'top' in m: return 'Blokada', NAJ[m['top']] + ' wroga nie punktuje'
-    for k, t in dict(ochr='Wróg nie szkodzi moim Autorytetom', mob='Co rundę mogę zrobić dodatkową wymianę', odz='Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych',
+    for k, t in dict(ochr='Wróg nie szkodzi moim Autorytetom', mob='Co rundę mogę wymienić na stole 2 karty zamiast 1', odz='Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych',
                      wieztop='Wróg nie może wymienić najwyższej Szabli', sab='Autorytety wroga nie dostają premii',
                      zwiad='Na początku rundy podglądam następne wydarzenie', zmiana='Raz na partię dobieram drugie wydarzenie i wybieram jedno z dwóch').items():
         if k in m: return 'Sztuczka', t
