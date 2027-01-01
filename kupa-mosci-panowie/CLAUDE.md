@@ -14,6 +14,8 @@ Karciana gra taktyczna (2–3 osoby), Trylogia Sienkiewicza. Leży w repo `wojna
 - Punkty stoją w dużym znaku cechy w lewym górnym rogu (szable / lis / korona, styl poważny, heraldyczny); lewy pasek z pionową nazwą ma być czytelny w wachlarzu na ręce; kształt znaku mówi, jaki to typ punktów. Te same znaki są na wydarzeniach.
 - `grafika/zdjecia.py`: pobiera kadry z Filmwebu (id zdjęcia + kadr dla każdej karty). Kadry są chronione prawem autorskim: nie commitować, tylko prywatny prototyp. Zagłoba tylko ze starszych filmów („Potop", „Pan Wołodyjowski"). Komplet zdjęć; źródła spoza Filmwebu w słowniku `INNE`. Roch: kadr od właściciela, tylko lokalnie.
 - `grafika/tor.js`: tor rund (2 i 3 graczy) i żetony do `out/tor_i_zetony.pdf`.
+- `grafika/instrukcja.js [cb]`: instrukcja (2 strony) i ściągi graczy; po zmianie zasad poprawić tu i w `ZASADY_KART.md`.
+- PDF-y mają być lekkie dla drukarki: szarości (`--gray`), zwykłe JPEG-i, nie progresywne.
 - Wersja czarno-biała: `python3 czarnobiale.py` -> `out/*_cb.pdf` (pasek czarny = Szabla, biały = Fortel, szary = Autorytet). Po każdej zmianie kart zrobić też ją.
 
     pip install -r requirements.txt

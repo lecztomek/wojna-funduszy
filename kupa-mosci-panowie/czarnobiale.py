@@ -7,7 +7,7 @@ from PIL import Image, ImageFilter, ImageOps, ImageStat
 CB, TMP = Path('assets/cb'), Path('out/cb_tmp')
 for d in ('ramki', 'rewersy/postacie', 'rewersy/wydarzenia', 'postacie', 'wydarzenia'): (CB / d).mkdir(parents=True, exist_ok=True)
 TMP.mkdir(parents=True, exist_ok=True)
-sp.run(['node', 'grafika/ramki.js', 'cb'], check=True); sp.run(['node', 'grafika/tor.js', 'cb'], check=True)
+sp.run(['node', 'grafika/ramki.js', 'cb'], check=True); sp.run(['node', 'grafika/tor.js', 'cb'], check=True); sp.run(['node', 'grafika/instrukcja.js', 'cb'], check=True)
 for t in ('postacie', 'wydarzenia'):
     for f in Path('assets', t).glob('*.jpg'):
         im = ImageOps.autocontrast(Image.open(f).convert('L'), cutoff=1)
@@ -26,5 +26,5 @@ for t in ('postacie', 'wydarzenia'):
         sp.run([sys.executable, 'generate_cards.py', '--layout', TMP / 'l.json', '--csv', TMP / 'k.csv', '--assets', CB, '--out', f'out/{t}_cb/', '--format', 'jpeg', '--jpeg-quality', '93'], check=True, stdout=sp.DEVNULL)
     for f in Path(f'out/{t}_cb').glob('*.jpg'): Image.open(f).convert('L').save(f, quality=93)
     n = len(list(Path(f'out/{t}_cb').glob('*.jpg'))); assert n == len(R), (t, n)
-    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_cb.pdf', '--cut-lines'], check=True)
+    sp.run([sys.executable, 'cards_9up_duplex_a4.py', f'out/{t}_cb', CB / 'rewersy' / t, f'out/{t}_cb.pdf', '--cut-lines', '--gray', '--quality', '72'], check=True)
 shutil.rmtree(TMP)

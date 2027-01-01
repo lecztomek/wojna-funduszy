@@ -85,6 +85,8 @@ def main():
                     help="Obróć rewersy o 180° (jeśli po druku są do góry nogami)")
     ap.add_argument("--back-mirror", action="store_true",
                     help="Odbij rewersy w poziomie (rzadko potrzebne)")
+    ap.add_argument("--gray", action="store_true", help="Strony w skali szarości (lżejszy PDF do druku czarno-białego)")
+    ap.add_argument("--back-dpi", type=int, default=200, help="DPI stron z rewersami (domyślnie 200, lżejszy PDF)")
     ap.add_argument("--cut-lines", action="store_true",
                     help="Dodaj linie cięcia w przerwach (gapach)")
     args = ap.parse_args()
@@ -140,6 +142,10 @@ def main():
         if args.cut_lines and gap > 0:
             draw_cut_lines(page, margin, gap, cell_w, cell_h)
 
+        if back and args.back_dpi < dpi:
+            page = page.resize((mm_to_px(A4_W_MM, args.back_dpi), mm_to_px(A4_H_MM, args.back_dpi)), Image.LANCZOS)
+        if args.gray:
+            page = page.convert("L")
         bio = BytesIO()
         page.save(
             bio,
@@ -147,7 +153,7 @@ def main():
             quality=int(args.quality),
             subsampling=int(args.subsampling),
             optimize=True,
-            progressive=True,
+            progressive=False,  # progresywne JPEG-i w PDF dławią część drukarek
         )
         bio.seek(0)
         return bio
