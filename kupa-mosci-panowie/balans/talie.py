@@ -105,7 +105,7 @@ NOWA = [
     _k('Bogusław Radziwiłł', 'Fortel', 3, blok=['Andrzej Kmicic']),
     _k('Azja Tuhajbejowicz', 'Fortel', 3),
     _k('Stary Kiemlicz', 'Fortel', 3),
-    _k('Tatarski zwiad', 'Fortel', 2, zwiad=1),
+    _k('Tatarski zwiad', 'Fortel', 3, zwiad=1),
     _k('Rzędzian', 'Fortel', 3, odz=1),
     _k('Basia Wołodyjowska', 'Fortel', 2),
     _k('Kuklinowski', 'Fortel', 2, konf=_gdy(3, 'Andrzej Kmicic', 'Ksiądz Kordecki')),

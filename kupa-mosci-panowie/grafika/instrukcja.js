@@ -14,7 +14,7 @@ const efekty = [
 const sztuczki = [
   ['Zagłoba', 'Gdy go wystawiasz, odrzuć obecne wydarzenie i odkryj nowe z kupki. Od tej chwili obowiązuje nowe, także przy wspólnym odsłanianiu.'],
   ['Rzędzian', 'Gdy go wystawiasz, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
-  ['Tatarski zwiad', 'Jeśli leży na stole na początku rundy, podejrzyj następne wydarzenie i odłóż je z powrotem.'],
+  ['Tatarski zwiad', 'Gdy go wystawiasz, podejrzyj następne wydarzenie i odłóż je z powrotem. Przy wspólnym odsłanianiu najpierw działa Zagłoba.'],
   ['Stefan Czarniecki', 'Jeśli leży na stole na początku rundy, możesz w tej rundzie wymienić 2 karty zamiast 1. Pierwszą wymieniasz jawnie, przed innymi ruchami.'],
   ['Husaria', 'Premia +5 do Szabli, tylko w rundzie, w której ją wystawiasz. Potem daje 0.'],
   ['Longinus Podbipięta', 'Premia +6, gdy jeden z wrogów ma na stole co najmniej 3 karty ze znakiem szabel.'],

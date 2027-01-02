@@ -201,7 +201,7 @@ class Partia:
 
     def wystaw(g, ruchy):
         """ruchy: [(gracz, zdejmowana albo None, karta)] odsłaniane naraz"""
-        T = g.T; przed = list(g.st)
+        T = g.T; przed = list(g.st); zwiad = []
         for p, x, c in ruchy:
             if x is not None:
                 g.st[p] &= ~(1 << x); przed[p] &= ~(1 << x); (g.rece[p] if T.wraca >> x & 1 else g.odrz).append(x); g.S['wym'] += 1
@@ -214,10 +214,12 @@ class Partia:
                         g.S['chron'] += o.bit_count()
                         for y in bity(h & ~o): g.st[q] &= ~(1 << y); g.odrz.append(y); g.S['elim'] += 1; g.akt[c] += 1; g.inter = 1
             if T.zmiana >> c & 1: g.e = g.wyd.pop(); g.wiedza = [None] * g.n; g.S['zmiana'] += 1; g.akt[c] += 1; g.inter = 1
+            if T.zwiad >> c & 1: zwiad.append((p, c))
             if T.odz >> c & 1 and g.odrz and g.rece[p]:
                 w = lambda k: sum(T.licz(g.st[p] | 1 << k, [g.st[q] for q in range(g.n) if q != p], -1))
                 a = max(g.odrz, key=w); b = min(g.rece[p], key=w)
                 if w(a) > w(b): g.odrz.remove(a); g.odrz.append(b); g.rece[p].remove(b); g.rece[p].append(a); g.akt[c] += 1
+        for p, c in zwiad: g.wiedza[p] = g.wyd[-1]; g.akt[c] += 1  # po Zagłobie, więc podgląda już następne
 
     def graj(g):
         T = g.T; S = g.S
@@ -225,7 +227,7 @@ class Partia:
             e = g.e = g.wyd.pop(); kol = [(r + i) % g.n for i in range(g.n)]; g.inter = 0; g.cel_wiez = set()
             poczatek = list(g.st); T.nowe = ~sum(g.st); tyl = [p for p in range(g.n) if g.pz[p] < max(g.pz)]
             if 'ostatni' in g.pogon: kol.sort(key=lambda p: -g.pz[p])
-            for p in range(g.n): g.wiedza[p] = g.wyd[-1] if T.zwiad & g.st[p] and r < g.rund - 1 else None
+            g.wiedza = [None] * g.n  # podejrzane wydarzenie właśnie odkryto
             if r == 0:
                 for brak, kk in ((3, kol), (2, kol[::-1])):  # po jednej odkrytej, druga od końca (A B B A); trzecia zakryta niżej
                     for p in kk:

@@ -19,7 +19,7 @@ def opis(m):
     if 'glowy' in m: return 'Sztuczka', f"+{m['glowy'][1]}, gdy wróg ma 3 karty ze znakiem {m['glowy'][0]}"
     for k, t in dict(wraca='Gdy go wymieniam, wraca na rękę, a nie na odrzucone', ochr='Wróg nie szkodzi moim Autorytetom', mob='Co rundę mogę wymienić na stole 2 karty zamiast 1', odz='Gdy go wystawiam, zamieniam kartę z ręki na dowolną z odrzuconych',
                      wieztop='Wróg nie może wymienić najwyższej Szabli', sab='Autorytety wroga nie dostają premii',
-                     zwiad='Na początku rundy podglądam następne wydarzenie', zmiana='Gdy wchodzę, odrzucam wydarzenie i odkrywam nowe').items():
+                     zwiad='Gdy wchodzę, podglądam następne wydarzenie', zmiana='Gdy wchodzę, odrzucam wydarzenie i odkrywam nowe').items():
         if k in m: return 'Sztuczka', t
     if 'front' in m: return 'Sztuczka', 'Przechodzi na stronę wroga, gdy wróg ma: ' + ', '.join(m['front'])
     return 'Słaby punkt', '0 dla mnie, gdy wróg ma: ' + ', '.join(m['pada'])
