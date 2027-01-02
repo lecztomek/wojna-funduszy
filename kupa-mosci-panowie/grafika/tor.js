@@ -36,9 +36,8 @@ gracze.forEach(([c, k, n], r) => { const y = 33 + r * 38; z += t(105, y - 15, 5,
 z += t(105, 132, 5, 'Żetony wspólne');
 for (let i = 0; i < 4; i++) z += zeton(X(i), 147, '#E9DDC3', jasny('Remis', 'bez punktu'));
 z += zeton(X(4), 147, BORDO, jasny('Runda', 'gramy tę', '#FFF6E0')) + zeton(X(5), 147, '#2F5D46', jasny('Zaczyna', 'tę rundę', '#FFF6E0', 5.2));
-z += zeton(X(0), 179, CB ? '#333333' : '#B9690F', jasny('Zagłoba', 'zużyte', '#FFF6E0', 5.2));
 const opis = ['Jak używać', 'Żeton „Runda” leży na polu obecnej rundy.', 'Po rundzie zwycięzca kładzie tam swój żeton, a przy remisie kładziecie „Remis”.', '„Runda” przechodzi na następne pole, a „Zaczyna” do następnego gracza.',
-  'Punkty: każdy Twój żeton na torze to 1, a na polu „Finał” 3.', '„Zużyte” połóż na Zagłobie, gdy zmieni wydarzenie.'];
+  'Punkty: każdy Twój żeton na torze to 1, a na polu „Finał” 3.'];
 z += opis.map((w, i) => i ? `<text x="20" y="${207 + i * 8}" font-size="5" font-family="AL" fill="${INK}">${i}. ${w}</text>` : t(105, 205, 7.5, w, BORDO)).join('');
 const str = s => `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">${s}</svg>`;
 (async () => {

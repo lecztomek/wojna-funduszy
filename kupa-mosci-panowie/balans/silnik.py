@@ -11,6 +11,7 @@ from pathlib import Path
 WYD = [(r['Nazwa'], tuple(int(r[k]) for k in ('Szabla', 'Fortel', 'Autorytet')))
        for r in csv.DictReader(open(Path(__file__).parent.parent / 'wydarzenia.csv', encoding='utf-8-sig'), delimiter=';')]
 KAT = ('Szabla', 'Fortel', 'Autorytet')
+UKL = {u: sum(w[1] == u for w in WYD) for _, u in WYD}; UKL = [(next(i for i, w in enumerate(WYD) if w[1] == u), k / len(WYD)) for u, k in UKL.items()]  # po jednym wydarzeniu na układ cech, z wagą
 
 
 def bity(m):
@@ -156,11 +157,13 @@ class Partia:
         return [g.st[q] & ~(g.T.elim[c] & ~g.T.zbior(g.T.ochr, g.st[q])) if q != p else t for q in range(g.n)]
 
     def ocena_z(g, p, t, c, r, e):
+        if g.T.zmiana >> c & 1:  # Zagłoba wchodzi: wydarzenie zmieni się na następne z kupki, znane tylko komuś ze Zwiadem
+            return g.ocena(p, t, r, g.wiedza[p]) if g.wiedza[p] is not None else sum(k * g.ocena(p, t, r, x) for x, k in UKL)
         if g.T.elim[c]:
             st = g.st; g.st = g.efekt_ruchu(p, t, c)
             try: return g.ocena(p, t, r, e)
             finally: g.st = st
-        return g.ocena(p, t, r, e) + (.05 if (g.T.odz | g.T.zwiad) >> c & 1 else 0) + (.12 if g.T.zmiana & ~g.uzyte & 1 << c and r < g.rund - 1 else 0)
+        return g.ocena(p, t, r, e) + (.05 if (g.T.odz | g.T.zwiad) >> c & 1 else 0)
 
     def wybierz_dolozenie(g, p, r, e):
         R = g.dozw(p)
@@ -210,6 +213,7 @@ class Partia:
                         h = T.elim[c] & przed[q] & g.st[q]; o = h & T.zbior(T.ochr, g.st[q])
                         g.S['chron'] += o.bit_count()
                         for y in bity(h & ~o): g.st[q] &= ~(1 << y); g.odrz.append(y); g.S['elim'] += 1; g.akt[c] += 1; g.inter = 1
+            if T.zmiana >> c & 1: g.e = g.wyd.pop(); g.wiedza = [None] * g.n; g.S['zmiana'] += 1; g.akt[c] += 1; g.inter = 1
             if T.odz >> c & 1 and g.odrz and g.rece[p]:
                 w = lambda k: sum(T.licz(g.st[p] | 1 << k, [g.st[q] for q in range(g.n) if q != p], -1))
                 a = max(g.odrz, key=w); b = min(g.rece[p], key=w)
@@ -218,44 +222,36 @@ class Partia:
     def graj(g):
         T = g.T; S = g.S
         for r in range(g.rund):
-            e = g.wyd.pop(); kol = [(r + i) % g.n for i in range(g.n)]; g.inter = 0; g.cel_wiez = set()
+            e = g.e = g.wyd.pop(); kol = [(r + i) % g.n for i in range(g.n)]; g.inter = 0; g.cel_wiez = set()
             poczatek = list(g.st); T.nowe = ~sum(g.st); tyl = [p for p in range(g.n) if g.pz[p] < max(g.pz)]
             if 'ostatni' in g.pogon: kol.sort(key=lambda p: -g.pz[p])
-            for p in kol:
-                m = T.zmiana & g.st[p] & ~g.uzyte
-                if m and g.styl[p] != 'los':
-                    sr = sum(g.ocena(p, g.st[p], r, x) for x in range(len(WYD))) / len(WYD)
-                    if g.ocena(p, g.st[p], r, e) < sr:
-                        b = m & -m; g.uzyte |= b; g.akt[b.bit_length() - 1] += 1; n = g.wyd.pop(); S['zmiana'] += 1
-                        e = n; g.inter = 1  # nowe wydarzenie w ciemno, bez wyboru
-                        break
             for p in range(g.n): g.wiedza[p] = g.wyd[-1] if T.zwiad & g.st[p] and r < g.rund - 1 else None
             if r == 0:
                 for brak, kk in ((3, kol), (2, kol[::-1])):  # po jednej odkrytej, druga od końca (A B B A); trzecia zakryta niżej
                     for p in kk:
-                        R = g.dozw(p)
+                        R = g.dozw(p); e = g.e
                         if g.styl[p] == 'los': c = g.rng.choice(R)
                         else:
-                            t = max(combinations(R, brak), key=lambda t: g.ocena(p, g.st[p] | sum(1 << c for c in t), r, e))
-                            c = max(t, key=lambda c: g.ocena(p, g.st[p] | 1 << c, r, e))
+                            t = max(combinations(R, brak), key=lambda t: g.ocena_z(p, g.st[p] | sum(1 << c for c in t), next((c for c in t if T.zmiana >> c & 1), t[0]), r, e))
+                            c = max(t, key=lambda c: g.ocena_z(p, g.st[p] | 1 << c, c, r, e))
                         g.wystaw([(p, None, c)])
             else:
                 for p in kol:
-                    if T.mob & poczatek[p] & g.st[p] and (w := g.wybierz_wymiane(p, r, e, 0)):
+                    if T.mob & poczatek[p] & g.st[p] and (w := g.wybierz_wymiane(p, r, g.e, 0)):
                         g.wystaw([(p, *w)]); g.akt[next(bity(T.mob))] += 1
                 if 'wymiana' in g.pogon:
                     for p in kol:
                         if p in tyl and (w := g.wybierz_wymiane(p, r, e, 0)): g.wystaw([(p, *w)]); g.S['pogon'] += 1
                 if r < 3:
                     for p in kol:
-                        if w := g.wybierz_wymiane(p, r, e, 1): g.wystaw([(p, *w)])
+                        if w := g.wybierz_wymiane(p, r, g.e, 1): g.wystaw([(p, *w)])
                 else:
-                    ru = [(p, *w) for p in kol if (w := g.wybierz_wymiane(p, r, e, 0))]
+                    ru = [(p, *w) for p in kol if (w := g.wybierz_wymiane(p, r, g.e, 0))]
                     g.wystaw(ru)
             puste = [LIMIT[r] - g.st[p].bit_count() for p in range(g.n)]
             if r >= 3: puste = [min(a, LIMIT[r] - b.bit_count()) for a, b in zip(puste, poczatek)]
             for _ in range(max(puste)):
-                ru = [(p, None, c) for p in kol if puste[p] > 0 and (c := g.wybierz_dolozenie(p, r, e)) is not None]
+                ru = [(p, None, c) for p in kol if puste[p] > 0 and (c := g.wybierz_dolozenie(p, r, g.e)) is not None]
                 for p, *_x in ru: puste[p] -= 1
                 g.wystaw(ru)
             # zakazy i uwięzienia, które naprawdę coś zmieniły
@@ -263,7 +259,7 @@ class Partia:
                 z = len(g.rece[p]) - len(g.dozw(p)); S['zakaz'] += z
                 if z: g.inter = 1
             S['wiez'] += len(g.cel_wiez); g.inter |= bool(g.cel_wiez)
-            s = WYD[e][1]; wyn = []
+            e = g.e; s = WYD[e][1]; wyn = []
             for p in range(g.n):
                 log = []; w = T.licz(g.st[p], [g.st[q] for q in range(g.n) if q != p], e, log); wyn.append(sum(a * b for a, b in zip(w, s)))
                 S['druzyny'] += 1; b = [l for l in log if l[0] == 'bonus']; S['bonusy'] += len(b); S['zbonusem'] += bool(b); S['duetow'] += len(b) >= 2

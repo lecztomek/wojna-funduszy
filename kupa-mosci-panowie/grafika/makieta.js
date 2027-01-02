@@ -31,7 +31,7 @@ const strona = (n, start, limit, rund) => {
   return `<div class="s"><h1>Partia krok po kroku: ${n} graczy</h1>
   <div class="t"><p><b>Na start:</b> każdy bierze ${start} kart postaci. Wydarzenia leżą zakryte na stosie. Żeton „Zaczyna” dostaje gracz A, potem co rundę przechodzi dalej.</p><p><b>Wymiana:</b> zdejmij swoją kartę ze stołu na odrzucone i połóż w jej miejsce kartę z ręki. Nie musisz wymieniać. W rundach 2 i 3 potem i tak <u>każdy dokłada</u> nową kartę.</p></div>
   <div class="m">${rundy}</div>
-  <div class="t d"><p><b>Zaraz po kroku 1</b> działają karty, które już leżą na stole: Zagłoba (zmiana wydarzenia), Tatarzy (podgląd następnego), Czarniecki (dodatkowa wymiana).</p><p><b>Legenda:</b> litera na karcie to gracz, który ją kładzie. Karta w kratkę jest zakryta. Remis w rundzie: nikt nie dostaje punktu.</p></div></div>`;
+  <div class="t d"><p><b>Zaraz po kroku 1</b> działają karty, które już leżą na stole: Tatarzy (podgląd następnego wydarzenia) i Czarniecki (dodatkowa wymiana). Zagłoba zmienia wydarzenie od razu, gdy wchodzi.</p><p><b>Legenda:</b> litera na karcie to gracz, który ją kładzie. Karta w kratkę jest zakryta. Remis w rundzie: nikt nie dostaje punktu.</p></div></div>`;
 };
 const html = `<style>${f('GG', 'GrenzeGotisch-SemiBold.ttf')}${f('AL', 'Alegreya-SemiBold.ttf')}
 @page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font:9.8pt/1.15 AL;color:#111}

@@ -38,7 +38,7 @@ const kafelki = (m, d) => {
   if (m.mob) o.push({ haslo: 'Co rundę', tekst: 'mogę wymienić na stole|2 karty zamiast 1' });
   if (m.odz) o.push({ haslo: 'Gdy go wystawiam', tekst: 'zamieniam kartę z ręki|na dowolną z odrzuconych' });
   if (m.zwiad) o.push({ haslo: 'Na początku rundy', tekst: 'podglądam|następne wydarzenie' });
-  if (m.zmiana) o.push({ haslo: 'Raz na partię', tekst: 'odrzucam wydarzenie|i odkrywam nowe' });
+  if (m.zmiana) o.push({ haslo: 'Gdy wchodzę', tekst: 'odrzucam wydarzenie|i odkrywam nowe' });
   if (!o.length) o.push({ przydomek: d });
   return o;
 };

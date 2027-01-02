@@ -12,7 +12,7 @@ const efekty = [
   ['Słaby punkt: 0 dla mnie, gdy wróg ma', 'Ta karta nie punktuje, dopóki pokazana postać leży u wroga.'],
 ];
 const sztuczki = [
-  ['Zagłoba', 'Jeśli leży na stole na początku rundy, raz na partię możesz odrzucić odkryte wydarzenie i odkryć nowe z kupki. Połóż na nim żeton „Zużyte”.'],
+  ['Zagłoba', 'Gdy go wystawiasz, odrzuć obecne wydarzenie i odkryj nowe z kupki. Od tej chwili obowiązuje nowe, także przy wspólnym odsłanianiu.'],
   ['Rzędzian', 'Gdy go wystawiasz, możesz odrzucić kartę z ręki i wziąć na rękę dowolną z odrzuconych.'],
   ['Tatarski zwiad', 'Jeśli leży na stole na początku rundy, podejrzyj następne wydarzenie i odłóż je z powrotem.'],
   ['Stefan Czarniecki', 'Jeśli leży na stole na początku rundy, możesz w tej rundzie wymienić 2 karty zamiast 1. Pierwszą wymieniasz jawnie, przed innymi ruchami.'],
