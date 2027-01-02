@@ -24,4 +24,4 @@ Sztuczki:
 
 Karta, która nie punktuje, nadal działa i liczy się do cudzych premii. Słabe postacie (Zagłoba, Wołodyjowski, Basia, Skrzetuski) są za to w wielu kombosach.
 
-Wygrana runda = 1 punkt, finał = 3. Gdy zabraknie kart do dobrania, przetasuj odrzucone. Rundy 2 i 3: najpierw dobrowolna wymiana, potem każdy dokłada nową kartę. Kto ma na stole za mało kart, dokłada brakujące przy wspólnym odsłanianiu.
+Wygrana runda = 1 punkt, finał = 3. Gdy zabraknie kart do dobrania, przetasuj odrzucone. Runda 1: po kolei po jednej odkrytej, druga od końca (A, B, B, A albo A, B, C, C, B, A), trzecia zakryta, odsłaniana razem. Rundy 2 i 3: najpierw dobrowolna wymiana, potem każdy dokłada nową kartę. Kto ma na stole za mało kart, dokłada brakujące przy wspólnym odsłanianiu.

@@ -6,14 +6,14 @@ W nawiasie punkty karty w tej rundzie. Karta przekreślona: jej kategoria nie pu
 
 **Runda 1: Powstanie Chmielnickiego** (punktuje: Szabla, Fortel, Autorytet)
 
-- Podkowa, 9 pkt: Bogusław Radziwiłł (3), Braun (4), Ksiądz Kordecki (2)
+- Podkowa, 9 pkt: Rzędzian (3), Braun (4), Ksiądz Kordecki (2)
 - Półksiężyc, 8 pkt: Kozacy zaporoscy (3), Bohdan Chmielnicki (2+2), Generał Müller (1)
 
 Stan: Podkowa 1, Półksiężyc 0
 
 **Runda 2: Służba na Kresach** (punktuje: Szabla, Fortel)
 
-- Podkowa, 9 pkt: Michał Wołodyjowski (3) ←nowa, Bogusław Radziwiłł (3), Rzędzian (3) ←nowa, ~~Braun~~
+- Podkowa, 9 pkt: Michał Wołodyjowski (3) ←nowa, Bogusław Radziwiłł (3) ←nowa, Rzędzian (3), ~~Braun~~
 - Półksiężyc, 12 pkt: Jurko Bohun (3) ←nowa, Kozacy zaporoscy (3), Bohdan Chmielnicki (2+4), ~~Islam Girej~~ ←nowa
 
 Stan: Podkowa 1, Półksiężyc 1
@@ -45,38 +45,38 @@ Stan: Podkowa 3, Półksiężyc 4
 
 **Runda 1: Zdrada w Kiejdanach** (punktuje: Fortel, Autorytet)
 
-- Podkowa, 5 pkt: ~~Andrzej Kmicic~~, Bogusław Radziwiłł (3), Islam Girej (2)
-- Półksiężyc, 4 pkt: ~~Tuhaj-bej~~, Tatarski zwiad (2), Bohdan Chmielnicki (2)
+- Podkowa, 8 pkt: Bogusław Radziwiłł (3), Jan Onufry Zagłoba (1), Helena Kurcewiczówna (1+3)
+- Półksiężyc, 5 pkt: ~~Roch Kowalski~~, Stary Kiemlicz (3), Tatarski zwiad (2)
 
 Stan: Podkowa 1, Półksiężyc 0
 
-**Runda 2: Ugoda zborowska** (punktuje: Fortel, Autorytet)
+**Runda 2: Powstanie Chmielnickiego** (punktuje: Szabla, Fortel, Autorytet)
 
-- Podkowa, 3 pkt: ~~Andrzej Kmicic~~, ~~Jan Skrzetuski~~ ←nowa, Bogusław Radziwiłł (3), Oleńka Billewiczówna (**zablokowana**) ←nowa
-- Półksiężyc, 4 pkt: ~~Tuhaj-bej~~, Bohdan Chmielnicki (2), Generał Müller (1) ←nowa, Jeremi Wiśniowiecki (1) ←nowa
+- Podkowa, 11 pkt: Andrzej Kmicic (4) ←nowa, Jan Skrzetuski (3) ←nowa, Bogusław Radziwiłł (3), Jan Onufry Zagłoba (1)
+- Półksiężyc, 10 pkt: Tuhaj-bej (2+2) ←nowa, Stary Kiemlicz (3), Tatarski zwiad (2), Generał Müller (1) ←nowa
 
-Stan: Podkowa 1, Półksiężyc 1
+Stan: Podkowa 2, Półksiężyc 0
 
-**Runda 3: Powstanie Chmielnickiego** (punktuje: Szabla, Fortel, Autorytet)
+**Runda 3: Bitwa nad Żółtymi Wodami** (punktuje: Szabla, Fortel)
 
 - Podkowa, 13 pkt: Andrzej Kmicic (4), Kozacy zaporoscy (3) ←nowa, Jan Skrzetuski (3), Bogusław Radziwiłł (3), Horpyna (0) ←nowa
-- Półksiężyc, 12 pkt: Bohdan Chmielnicki (2), Generał Müller (1), Karol Gustaw (4) ←nowa, Braun (4) ←nowa, Jeremi Wiśniowiecki (1)
+- Półksiężyc, 13 pkt: Michał Wołodyjowski (**zablokowana**) ←nowa, Tuhaj-bej (2+4), Stary Kiemlicz (3), Tatarski zwiad (2), Bohdan Chmielnicki (2) ←nowa
 
-Stan: Podkowa 2, Półksiężyc 1
+Stan: Podkowa 2, Półksiężyc 0 (remis rundy)
 
-**Runda 4: Bitwa nad Żółtymi Wodami** (punktuje: Szabla, Fortel)
+**Runda 4: Obrona Zbaraża** (punktuje: Szabla, Autorytet)
 
-- Podkowa, 16 pkt: Andrzej Kmicic (4), Kozacy zaporoscy (3), Jan Skrzetuski (3), Bogusław Radziwiłł (3), Azja Tuhajbejowicz (3) ←nowa
-- Półksiężyc, 3 pkt: Bohdan Chmielnicki (2), Generał Müller (1), ~~Karol Gustaw~~, ~~Jan Kazimierz~~ ←nowa, ~~Braun~~
+- Podkowa, 15 pkt: Andrzej Kmicic (4), Kozacy zaporoscy (3), Jan Skrzetuski (3), ~~Bogusław Radziwiłł~~, Oleńka Billewiczówna (2+3) ←nowa
+- Półksiężyc, 13 pkt: Michał Wołodyjowski (3), Tuhaj-bej (2+4), ~~Tatarski zwiad~~, ~~Bohdan Chmielnicki~~, Karol Gustaw (4) ←nowa
 
-Stan: Podkowa 3, Półksiężyc 1
+Stan: Podkowa 3, Półksiężyc 0
 
-**Runda 5: Obrona Zbaraża** (punktuje: Szabla, Autorytet)
+**Runda 5: Uczta magnacka** (punktuje: Fortel, Autorytet)
 
-- Podkowa, 15 pkt: Andrzej Kmicic (4), Kozacy zaporoscy (3), Jan Skrzetuski (3), Husaria (0+5) ←nowa, ~~Azja Tuhajbejowicz~~
-- Półksiężyc, 16 pkt: Roch Kowalski (4) ←nowa, ~~Bohdan Chmielnicki~~, Karol Gustaw (4), Jan Kazimierz (4), Braun (4)
+- Podkowa, 11 pkt: ~~Andrzej Kmicic~~, ~~Jan Skrzetuski~~, Bogusław Radziwiłł (3), Azja Tuhajbejowicz (3) ←nowa, Oleńka Billewiczówna (2+3)
+- Półksiężyc, 12 pkt: ~~Tuhaj-bej~~, Tatarski zwiad (2), Bohdan Chmielnicki (2), Karol Gustaw (4), Jan Kazimierz (4) ←nowa
 
-Stan: Podkowa 3, Półksiężyc 4
+Stan: Podkowa 3, Półksiężyc 3
 
 **Wygrywa: Półksiężyc**
 
@@ -123,9 +123,9 @@ Stan: Podkowa 3, Półksiężyc 4
 
 **Runda 1: Potop szwedzki** (punktuje: Szabla, Fortel, Autorytet)
 
-- Podkowa, 7 pkt: Rzędzian (3), Horpyna (0), Helena Kurcewiczówna (1+3)
-- Półksiężyc, 7 pkt: Soroka (**zablokowana**), Stary Kiemlicz (3), Jan Kazimierz (4)
-- Strzała, 7 pkt: Kozacy zaporoscy (3), Roch Kowalski (**zablokowana**), Bohdan Chmielnicki (2+2)
+- Podkowa, 9 pkt: Tatarski zwiad (2), Rzędzian (3), Helena Kurcewiczówna (1+3)
+- Półksiężyc, 11 pkt: Soroka (1+3), Stary Kiemlicz (3), Jan Kazimierz (4)
+- Strzała, 11 pkt: Kozacy zaporoscy (3), Roch Kowalski (4), Bohdan Chmielnicki (2+2)
 
 Stan: Podkowa 0, Półksiężyc 0, Strzała 0 (remis rundy)
 
@@ -156,17 +156,17 @@ Stan: Podkowa 1, Półksiężyc 0, Strzała 0 (remis rundy)
 **Runda 5: Ucieczka z Rozłogów** (punktuje: Fortel)
 
 - Podkowa, 10 pkt: ~~Michał Wołodyjowski~~, ~~Ketling~~, Rzędzian (3), Basia Wołodyjowska (2), Sakowicz (1+4) ←nowa
-- Półksiężyc, 6 pkt: Azja Tuhajbejowicz (3), Stary Kiemlicz (3), ~~Janusz Radziwiłł~~, ~~Jan Kazimierz~~, ~~Braun~~
+- Półksiężyc, 8 pkt: Azja Tuhajbejowicz (3), Stary Kiemlicz (3), Tatarski zwiad (2) ←nowa, ~~Jan Kazimierz~~, ~~Braun~~
 - Strzała, 5 pkt: ~~Kozacy zaporoscy~~, ~~Tuhaj-bej~~, Bohdan Chmielnicki (2+2), Jan Onufry Zagłoba (1) ←nowa, ~~Konfederaci~~
 
 Stan: Podkowa 2, Półksiężyc 0, Strzała 0
 
 **Runda 6: Intrygi magnackie** (punktuje: Fortel)
 
-- Podkowa, 8 pkt: ~~Ketling~~, Tatarski zwiad (2) ←nowa, Rzędzian (3), Basia Wołodyjowska (2), Sakowicz (1)
-- Półksiężyc, 6 pkt: ~~Jan Skrzetuski~~ ←nowa, Azja Tuhajbejowicz (3), Stary Kiemlicz (3), ~~Janusz Radziwiłł~~, ~~Jan Kazimierz~~
-- Strzała, 7 pkt: ~~Jurko Bohun~~ ←nowa, ~~Kozacy zaporoscy~~, ~~Tuhaj-bej~~, Bohdan Chmielnicki (2+4), Jan Onufry Zagłoba (1)
+- Podkowa, 8 pkt: ~~Ketling~~, Rzędzian (3), Basia Wołodyjowska (2), Kuklinowski (2) ←nowa, Sakowicz (1)
+- Półksiężyc, 8 pkt: ~~Jan Skrzetuski~~ ←nowa, Azja Tuhajbejowicz (3), Stary Kiemlicz (3), Tatarski zwiad (2), ~~Jan Kazimierz~~
+- Strzała, 8 pkt: ~~Kozacy zaporoscy~~, ~~Tuhaj-bej~~, Bogusław Radziwiłł (3) ←nowa, Bohdan Chmielnicki (2+2), Jan Onufry Zagłoba (1)
 
-Stan: Podkowa 5, Półksiężyc 0, Strzała 0
+Stan: Podkowa 2, Półksiężyc 0, Strzała 0 (remis rundy)
 
 **Wygrywa: Podkowa**

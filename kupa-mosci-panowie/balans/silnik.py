@@ -231,13 +231,14 @@ class Partia:
                         break
             for p in range(g.n): g.wiedza[p] = g.wyd[-1] if T.zwiad & g.st[p] and r < g.rund - 1 else None
             if r == 0:
-                for p in kol:
-                    R = g.dozw(p)
-                    if g.styl[p] == 'los': t = g.rng.sample(R, 2)
-                    else:
-                        t = max(combinations(R, 3), key=lambda t: g.ocena(p, g.st[p] | sum(1 << c for c in t), r, e))
-                        t = max(combinations(t, 2), key=lambda t: g.ocena(p, sum(1 << c for c in t), r, e))
-                    g.wystaw([(p, None, c) for c in t])  # obie naraz
+                for brak, kk in ((3, kol), (2, kol[::-1])):  # po jednej odkrytej, druga od końca (A B B A); trzecia zakryta niżej
+                    for p in kk:
+                        R = g.dozw(p)
+                        if g.styl[p] == 'los': c = g.rng.choice(R)
+                        else:
+                            t = max(combinations(R, brak), key=lambda t: g.ocena(p, g.st[p] | sum(1 << c for c in t), r, e))
+                            c = max(t, key=lambda c: g.ocena(p, g.st[p] | 1 << c, r, e))
+                        g.wystaw([(p, None, c)])
             else:
                 for p in kol:
                     if T.mob & poczatek[p] & g.st[p] and (w := g.wybierz_wymiane(p, r, e, 0)):
