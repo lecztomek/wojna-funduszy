@@ -16,7 +16,7 @@ const K = {
   poJednej: (gr, t, op) => { const k = 11.5; return [t, svg(gr.length * k - 1.5, gr.map((g, i) => karta(.5 + i * k, 1, g) + (i ? `<path d="M${i * k - 1.9} 7.5 h1.9 m-.8 -.8 l.8 .8 l-.8 .8" fill="none" stroke="#000" stroke-width=".45"/>` : '')).join('')), op, gr.length * .58]; },
   zakryta: (gr, t) => ['Wszyscy naraz', svg(gr.length * 7 + 3, gr.map((g, i) => karta(.5 + i * 7, 1, g, 1)).join('')), t],
   wymiana: g => [`Gracz ${g[0]}`, svg(15, karta(.5, 1, g) + strz(10.4)), 'wymień 1, jeśli chcesz'],
-  tajna: gr => ['Wszyscy naraz', svg(gr.length * 7 + 8, gr.map((g, i) => karta(.5 + i * 7, 1, g, 1)).join('') + strz(gr.length * 7 + 3.4)), 'wymień 1 / dołóż, jeśli brakuje; odsłońcie razem'],
+  tajna: gr => ['Wszyscy naraz', svg(gr.length * 7 + 8, gr.map((g, i) => karta(.5 + i * 7, 1, g, 1)).join('') + strz(gr.length * 7 + 3.4)), 'wymień 1, jeśli chcesz; odsłońcie razem'],
   punkty: p => ['Punkty', svg(13, `<circle cx="6.5" cy="7.5" r="6" fill="${p > 1 ? C.g : '#FFF'}" stroke="#000" stroke-width=".5"/><text x="6.5" y="10.5" font-size="8.5" fill="${p > 1 ? '#FFF' : '#000'}">${p}</text>`), p > 1 ? 'finał za 3 punkty' : 'zwycięzca: żeton'],
   dobierz: n => ['Karty', svg(14, rz(3, i => `<rect x="${.5 + i * 1.6}" y="${.6 + i * .6}" width="9" height="12.4" rx="1.2" fill="#FFF" stroke="#000" stroke-width=".4"/>`).join('') + `<text x="8.2" y="10.8" font-size="8" fill="#000">${n}</text>`), `dobierz do ${n}`],
 };
@@ -29,7 +29,7 @@ const strona = (n, start, limit, rund) => {
       <div class="k">${kroki.map(([a, b, c, sz], i) => `<div class="b"${sz || a === 'Wszyscy naraz' ? ` style="flex-grow:${sz || 1.55}"` : ''}><i>${i + 1}</i><h3>${a}</h3>${b}<p>${c}</p></div>`).join('<em>›</em>')}</div></div>`;
   }).join('');
   return `<div class="s"><h1>Partia krok po kroku: ${n} graczy</h1>
-  <div class="t"><p><b>Na start:</b> każdy bierze ${start} kart postaci. Wydarzenia leżą zakryte na stosie. Żeton „Zaczyna” dostaje gracz A, potem co rundę przechodzi dalej.</p><p><b>Wymiana:</b> zdejmij swoją kartę ze stołu na odrzucone i połóż w jej miejsce kartę z ręki. Nie musisz. W rundach 2 i 3 potem i tak <u>każdy dokłada</u> nową. <u>Brakuje karty</u> na stole? Dołóż ją, to nie wymiana.</p></div>
+  <div class="t"><p><b>Na start:</b> każdy bierze ${start} kart postaci. Wydarzenia leżą zakryte na stosie. Żeton „Zaczyna” dostaje gracz A, potem co rundę przechodzi dalej.</p><p><b>Wymiana:</b> zdejmij swoją kartę ze stołu na odrzucone i połóż w jej miejsce kartę z ręki. Nie musisz wymieniać. W rundach 2 i 3 potem i tak <u>każdy dokłada</u> nową kartę.</p></div>
   <div class="m">${rundy}</div>
   <div class="t d"><p><b>Zaraz po kroku 1</b> działają karty, które już leżą na stole: Zagłoba (zmiana wydarzenia), Tatarzy (podgląd następnego), Czarniecki (dodatkowa wymiana).</p><p><b>Legenda:</b> litera na karcie to gracz, który ją kładzie. Karta w kratkę jest zakryta. Remis w rundzie: nikt nie dostaje punktu.</p></div></div>`;
 };
